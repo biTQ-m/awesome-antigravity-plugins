@@ -192,7 +192,7 @@
 - 🟢 **[Antigravity Conversation Renamer MCP](https://github.com/falconchen/antigravity-conversation-renamer-mcp)** — Lightweight `node:sqlite` Stdio MCP server with a `/rename` Skill and optional topic-drift Rule that atomically renames conversation titles across `.pbtxt` annotations, SQLite FTS5 indexes, and Protobuf caches without restarts. `MCP + Skill + Rules`
 - 🟢 **[Anti-Power](https://github.com/mikessslxxx/anti-power)** — Local session management utility to browse, inspect, and clean up conversation histories across Antigravity Desktop App and Antigravity CLI (`agy`). `CLI / Session Utility`
 - 🟢 **[Compaction Guard](https://github.com/Riho-He/antigravity-compaction-guard)** — Zero-dependency Python 3.9+ context watchdog and SHA-256 revision-pinned `/handoff` relay that alerts before 260k/300k TTFT cliffs and 30m+ KV-cache cold replays, with crash-safe ConversationService reconciliation and a local log benchmark. `macOS · Linux · Hooks + Skill + Rules`
-- 🟢 **[Agent Primitives (`ap`)](https://github.com/xgbtxy/ap)** — Zero-dependency MIT pure-Rust CLI/MCP toolkit & self-contained Antigravity `plugin/` bundle (`v2.96.2`, Official MCP Registry `io.github.xgbtxy/ap`, `install.ps1`/`install.sh`) with Tree-sitter AST slicing, SQLite FTS5 sieve, Win32 Job Object sandbox (`ap-winjob`), and sub-ms CaMeL IPI scanner. `Rust · Hooks + MCP + Skills + Rules + CLI`
+- 🟢 **[Agent Primitives (`ap`)](https://github.com/xgbtxy/ap)** — Zero-dependency MIT Rust CLI/MCP (`io.github.xgbtxy/ap`) & `plugin/` bundle (`v2.96.2`, `install.ps1`/`sh`): Tree-sitter AST slicing, FTS5 sieve, `ap-winjob` sandbox, and CaMeL IPI scanner. `Rust · Hooks + MCP + Skills + Rules + CLI`
 
 ### Spec-Driven Workflows, Swarm & Deep Research
 
