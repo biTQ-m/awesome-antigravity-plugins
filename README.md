@@ -404,6 +404,7 @@
 
 ### Language Packs & RTL Layout
 
+- 🟢 **[Locale Dock](https://github.com/gjellerup1857/antigravity-locale-dock)** — Native Traditional Chinese (`zh-TW`/`zh-HK`) companion MCP App with bilingual UI-anchor rules, 65+ searchable official UI terms, and read-only plain-Chinese permission/sandbox diagnostics without patching `app.asar`. `Cross-Platform · MCP App + Skills + Rules`
 - 🟡 **[Antigravity 2.0 CN (`qqxpee`)](https://github.com/qqxpee/antigravity2-cn)** — Zero-dependency Simplified & Traditional Chinese localization injector (`Windows` & `macOS`) purpose-built for Antigravity 2.0's Electron architecture with one-click install and clean restore. `zh-CN / zh-TW`
 - 🟡 **[Antigravity Chinese (`yiheng8023`)](https://github.com/yiheng8023/antigravity-chinese)** — Full-ecosystem Chinese localization suite covering Antigravity Desktop 2.0, VS Code extension, CLI, and Marketplace descriptions with signature-safe backup and restore. `zh-CN`
 - 🟡 **[Antigravity Desktop CN (`Silas-02`)](https://github.com/Silas-02/antigravity-desktop-cn)** — Cross-platform (`macOS` / `Windows` / `Linux`) Simplified Chinese localization engine with one-click install and clean restore. `zh-CN`

@@ -404,6 +404,7 @@
 
 ### 多语言本地化与 RTL 排版
 
+- 🟢 **[Locale Dock](https://github.com/gjellerup1857/antigravity-locale-dock)** — 零依赖原生繁体中文（`zh-TW`/`zh-HK`）伴随式 MCP App，无需修改 `app.asar` 即可提供双语界面锚点规则、65+ 官方英文界面速查及只读白名单权限沙盒白话诊断。`Cross-Platform · MCP App + Skills + Rules`
 - 🟡 **[Antigravity 2.0 CN (`qqxpee`)](https://github.com/qqxpee/antigravity2-cn)** — 专为 Antigravity 2.0 Electron 架构定制的零依赖简繁中文汉化注入套件（支持 Windows 与 macOS），覆盖主界面、系统菜单与托盘，支持一键安装与无痕还原。`zh-CN / zh-TW`
 - 🟡 **[Antigravity Chinese (`yiheng8023`)](https://github.com/yiheng8023/antigravity-chinese)** — Google Antigravity 全生态中文本地化套件（覆盖 Desktop 2.0、VS Code 扩展、CLI 与插件市场简介译文），内置签名恢复与安全备份还原。`zh-CN`
 - 🟡 **[Antigravity Desktop CN (`Silas-02`)](https://github.com/Silas-02/antigravity-desktop-cn)** — 支持 macOS / Windows / Linux 全平台一键安装、动态翻译与无损还原的桌面版汉化引擎。`zh-CN`
