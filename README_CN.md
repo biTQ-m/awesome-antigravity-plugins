@@ -192,7 +192,7 @@
 - 🟢 **[Antigravity Conversation Renamer MCP](https://github.com/falconchen/antigravity-conversation-renamer-mcp)** — 基于 `node:sqlite` 的本地 MCP 服务（含 `/rename` Skill 与话题偏离自动更新 Rule），免重启在 `.pbtxt`、SQLite FTS5 与 Protobuf 缓存间原子同步重命名会话标题。`MCP + Skill + Rules`
 - 🟢 **[Anti-Power](https://github.com/mikessslxxx/anti-power)** — 本地会话浏览与清理工具，支持集中查看并按需清理 Antigravity 桌面端与 `agy` CLI 的历史对话数据。`CLI / Session Utility`
 - 🟢 **[Compaction Guard](https://github.com/Riho-He/antigravity-compaction-guard)** — 纯 Python 3.9+ 标准库零依赖上下文守护与 SHA-256 固定版本 `/handoff` 接力插件：在 260k/300k 首字延迟悬崖前预警，支持崩溃安全会话对账与只读本地日志自测报告卡。`macOS · Linux · Hooks + Skill + Rules`
-- 🟢 **[Agent Primitives (`ap`)](https://github.com/xgbtxy/ap)** — 纯 Rust MIT 工具集与 `plugin/` 包（`v2.96.2`, `io.github.xgbtxy/ap`, `install.ps1`/`sh`）：AST 切片、FTS5 压缩、`ap-winjob` 沙箱与 CaMeL IPI 扫描。`Rust · Hooks + MCP + Skills + Rules + CLI`
+- 🟢 **[Agent Primitives (`ap`)](https://github.com/xgbtxy/ap)** — Rust `plugin/`+MCP（`v2.97.0`, `io.github.xgbtxy/ap`, Glama, Scoop/Brew/Docker）：AST、FTS5、50 槽 WAL Undo、零税 `user_markdown` 计量与 IPI 扫描。`Rust · Hooks + MCP + Skills + Rules + CLI`
 
 ### 规范驱动工程流、Swarm 编排与深度研究
 
