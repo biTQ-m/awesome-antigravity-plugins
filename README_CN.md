@@ -230,6 +230,7 @@
 - 🔵 **[LogBrew](https://github.com/LogBrewCo/observability)** — MIT 许可的插件（位于 `plugins/logbrew`），通过 OAuth 接入托管的 LogBrew MCP 服务，并附带 4 个技能，用于排查线上错误、为应用接入错误监控、查看产品分析，以及在发布后检查新版本。可用 `agy plugin install` 安装。`MCP + Skills`
 - 🔵 **[IPRwise](https://github.com/asimokat/iprwise-eklenti)** — MIT 开源全球知识产权与 WIPO 情报插件：通过 OAuth 接入只读托管版 IPRwise MCP（25 个工具，覆盖 191 国知产规则、法定绝限与官费核算、Nice 2027 审查、马德里/海牙/PCT 检索及 2.5 万+ 代理律师），含 5 项技能与 2 个子代理。`MCP + Skills + Subagents`
 - 🔵 **[AxiVault MCP Toolkit](https://github.com/95xp4qk8y5-code/axivault-mcp-toolkit)** — 零依赖 MIT 插件，包含本地 stdio 与远程 Streamable HTTP MCP 及技能包，支持 EVM 字节码审计、GHSA+EPSS 供应链漏洞筛查、DeFi 免费样本预览（完整查询按次走 x402 Base USDC）与 Token 成本测算。`Plugin + MCP + Skill`
+- 🟢 **[shipvet](https://github.com/bradley0710/shipvet)** — 零依赖 MIT 插件（`plugins/shipvet`），提供 10 个只读本地 stdio MCP 工具（`npx -y shipvet@1.4.0 mcp`）与离线优先 `SKILL.md`，用于检测密钥泄漏、7 大生态幻觉包、Copyleft 许可证、AI 上下文膨胀与 MCP 配置风险。`MCP + Skills`
 
 ---
 
