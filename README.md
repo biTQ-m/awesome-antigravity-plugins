@@ -212,6 +212,7 @@
 - 🟢 **[Env Shield](https://github.com/PrySky-Labs/cloak-env-secrets)** — Zero-dependency (`MIT`), 100% offline secret leak scanner (redacted previews, never raw keys), `.env.example` sanitizer, and one-step `.gitignore`/`.claudeignore`/`.cursorignore`/`.aiexclude` lock. `Plugin + MCP + Skill + IDE Extension`
 - 🟢 **[Agent Primitives (`ap`)](https://github.com/xgbtxy/ap)** — Zero-dep MIT Rust CLI/MCP (`io.github.xgbtxy/ap`, `v2.105.0`): 10-lang AST (Rust/Py/TS/JS/Go/C/C++20/Solidity/Vyper/Move), cross-contract CEI audit, FTS5 sieve, 50-slot WAL undo, and IPI scan. `Rust · Hooks + MCP + Skills + Rules + CLI`
 - 🟢 **[Horon](https://github.com/Dataojitori/horon)** — Local graph memory and hook runtime for Antigravity (CLI / Desktop / IDE) and other coding agents: the agent saves lessons through a Python CLI and wires them to hook events, so a reminder appears when the event fires or a guard blocks the tool call first. `Python · Hooks + MCP + Skills + CLI`
+- 🟢 **[Ora](https://github.com/gjellerup1857/antigravity-ora)** — Pure Node.js ESM plugin combining dual k-hop code/feature graphs, a CaptureOnce log firewall with 19-class secret redaction, bilingual BM25 cross-subagent traces, an evidence-gated DAG autopilot, and a 0-CDN MCP App panel. `Cross-Platform · MCP App + Skill + Hooks`
 
 ### Spec-Driven Workflows, Swarm & Deep Research
 
