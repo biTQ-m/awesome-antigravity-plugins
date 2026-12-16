@@ -451,6 +451,7 @@
 - 🟡 **[Antigravity Smart RTL (`mmnaderi`)](https://github.com/mmnaderi/antigravity-rtl)** — 面向 Antigravity 与 IDE 的智能从右向左（波斯语 / 阿拉伯语 / 希伯来语）排版补丁，确保英文与代码块保持原样。`RTL`
 - 🟡 **[RZ Antigravity RTL](https://github.com/rezasalimi01/rz-antigravity-rtl)** — 高性能从右向左（波斯语 / 阿拉伯语）排版引擎，严格隔离 Monaco 代码编辑器区域。`RTL`
 - 🟡 **[Antigravity RU (`Lasckuer`)](https://github.com/Lasckuer/antigravity-ru)** — Antigravity 2.0 俄语本地化（9,590+ 词条、Dev-Russian、RU→EN 搜索）与双语 UX 套件（Win/macOS/Linux）：玻璃主题、代理状态动态壁纸、0-CDP tok/s 遥测、密钥/命令防护、隐私遮罩、书签与 .md 导出。`ru-RU + Themes + UX`
+- 🟡 **[AntigravityLang](https://github.com/byashera/antigravityLang)** — 面向 Windows 版 Google Antigravity Desktop 的非官方语言补丁，最多支持 22 种界面语言，含阿拉伯语和乌尔都语的从右向左排版。离线 EXE 与 ZIP 支持校验应用归档、备份和还原。`Windows · Localization + RTL`
 
 ---
 
