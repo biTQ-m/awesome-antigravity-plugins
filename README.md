@@ -463,6 +463,7 @@ Check the icon beside each entry before installing. Plugins can run shell comman
 - 🟡 **[Antigravity Smart RTL (`mmnaderi`)](https://github.com/mmnaderi/antigravity-rtl)** — Smart right-to-left UI and typography patcher for Antigravity & Antigravity IDE supporting Persian, Arabic, and Hebrew without disrupting code blocks. `RTL`
 - 🟡 **[RZ Antigravity RTL](https://github.com/rezasalimi01/rz-antigravity-rtl)** — High-performance Persian & Arabic RTL typography engine with offline fonts and strict Monaco editor isolation. `RTL`
 - 🟡 **[Antigravity RU (`Lasckuer`)](https://github.com/Lasckuer/antigravity-ru)** — Russian localization (9,590+ strings, Dev-Russian, RU→EN search) & bilingual UX suite for Antigravity 2.0 (Win/macOS/Linux): themes, agent-reactive wallpapers, 0-CDP tok/s telemetry, Secret & Command Shield, CSS.highlights privacy blur, bookmarks & .md export. `ru-RU + Themes + UX`
+- 🟡 **[AntigravityLang](https://github.com/byashera/antigravityLang)** — Unofficial Windows localization patch for Google Antigravity Desktop. Adds up to 22 interface languages, including Arabic and Urdu RTL support. Offline EXE and ZIP releases verify the application archive and support backup and restore. `Windows · Localization + RTL`
 
 ---
 
