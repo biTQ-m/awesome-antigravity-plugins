@@ -433,6 +433,7 @@ Check the icon beside each entry before installing. Plugins can run shell comman
 | 🛡️ **Firecrawl** | `antigravity-plugins-partners/plugin/firecrawl` ([Repo](https://github.com/firecrawl/firecrawl-antigravity-plugin)) | Search the web, scrape pages into Markdown or structured data, interact with live pages, and call [Firecrawl Alexandria](https://alexandria.firecrawl.dev/) data providers through hosted Firecrawl MCP. |
 
 ---
+- [Tenderline.uk](https://tenderline.uk/ai-assistant) — Hosted read-only Streamable HTTP MCP server (`https://mcp.tenderline.uk/mcp`, OAuth 2.1) and 4 MIT skills ([vividanalyticsuk/tenderline-ai-integrations](https://github.com/vividanalyticsuk/tenderline-ai-integrations)) for UK public procurement intelligence: Find a Tender and Contracts Finder notice search, buyer and supplier profiles, CPV lookup, and lot-level competition (Open: 25 req/day; Pro: 3,000 req/day).
 
 ## Skill Suites & Plugin Authoring Toolkits
 
