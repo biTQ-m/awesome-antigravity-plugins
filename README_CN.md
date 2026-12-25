@@ -357,6 +357,7 @@
 - 🔵 **[XO English MCP（`xoenglish-mcp`）](https://www.xoenglish.com/)**（[源码仓库](https://github.com/xoenglish/xoenglish-mcp)） — 零依赖 `MIT` 本地 `stdio` MCP（`npx -y xoenglish-mcp`，官方注册）与 `SKILL.md` 技能，免 Key 检索 484 万句影视、TED 与名著语料，支持四维语域对比与代词槽位匹配。`跨平台 · MCP + Skill`
 - 🔵 **[Synter（`synter`）](https://github.com/Synter-Media-AI/antigravity-plugin)** — MIT 插件，含 170 项付费媒体技能与 OAuth 2.1 远程 MCP（`https://mcp.synterai.com`），覆盖 30+ 广告平台、GA4、PostHog、Mixpanel 与 CRM，投放变更默认暂停并需审批。`远程 MCP + Skills + Rules`
 - 🔵 **[Synter Marketing Analytics（`synter-analytics`）](https://github.com/Synter-Media-AI/synter-analytics-antigravity-plugin)** — 严格只读 MIT 插件（`tools:read`），含 14 项技能与远程 MCP（`https://mcp.synterai.com/mcp/directory`），支持跨渠道 ROAS、像素与 CAPI 审计、浪费花费排查与 AI 可见度分析。`远程 MCP + Skills + Rules`
+- 🔵 **[Bump.fm Artist Audio & Rig Tools](https://github.com/BumpIntoPresent/bump-tools-mcp)** — MIT 插件、8 个模块化 `SKILL.md` 与 Streamable HTTP MCP（`https://tools.bump.fm/api/mcp`，36 工具），覆盖非 AI 母带、LUFS、封面、分轨、版税 CSV 审计、混音质检、DJ/舞台与吉他硬件工具，需免费 Bump.fm 账号。`远程 MCP + Skills`
 
 ---
 
