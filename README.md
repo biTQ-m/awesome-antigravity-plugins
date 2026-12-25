@@ -219,6 +219,7 @@ Check the icon beside each entry before installing. Plugins can run shell comman
 - 🟢 **[TokenOps](https://github.com/theagentplane/tokenops/tree/main/integrations/antigravity)** ([Repo](https://github.com/theagentplane/tokenops)) — Local doctor that reads agy, App and IDE transcripts to name the prompts that cost the most, why, and what to change, with no model call; opt-in saver hooks add a resume guard after cache-expiring breaks and a spend cap. `Cross-Platform · Hooks + Skills`
 - 🟢 **[memhole](https://github.com/nanafy/memhole)** — Local SQLite memory plugin (`Apache-2.0`) sharing raw dated chats across Antigravity (`agy`), Claude Code, Codex, Hermes, pi, and opencode via local EmbeddingGemma + FTS5 search (97.4% LongMemEval-S), zero API keys. `Cross-Platform · MCP + Hooks + Skills + Statusline`
 - 🟡 **[Found Issues](https://github.com/AltDoug/found-issues)** — Writes bugs the agent notices but leaves alone into one Markdown list in the repo, and reminds later `agy` sessions. Claude Code and Codex share the list and can fix from it. Compiled Rust CLI, `MIT`. `Cross-Platform · Hook + Skills + CLI`
+- 🟢 **[CC Safety Net](https://github.com/kenryu42/cc-safety-net)** — `PreToolUse` hook plugin for `agy` that parses `run_command` and `manage_task` input and blocks destructive git and filesystem commands and secret-file reads, with local decisions, a local audit log and no telemetry. `Cross-Platform · Hooks + Skill`
 
 ### Spec-Driven Workflows, Swarm & Deep Research
 
