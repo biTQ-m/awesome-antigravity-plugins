@@ -237,6 +237,7 @@
 - 🟢 **[APT (Antigravity Project Threads)](https://github.com/agy-plugins/APT)** — 零依赖 MIT 并行工程套件（Antigravity 2.0 Desktop）：以总控 Coordinator 派发隔离 Git Worktree、只读与评审线程，支持 Antigravity / Codex / Claude 引擎、待决策看板、内联预览与分层记忆。`Aux Pane Sidecar + MCP + Hooks + Skill`
 - 🟢 **[FoxSwarm](https://github.com/YanisYK/foxswarm)** — MIT 开源自适应多智能体编排插件：重构并锐化提示词，动态调度 2 至 50+ 并行专家，配备零 token 预检与三评委独立评审闭环，以及 4 标签实时辅助面板与 MCP App 监控。`跨平台 · Aux Pane Sidecar + MCP App + Skill`
 - 🟢 **[CrewBee](https://github.com/CrewBeeLab/CrewBee/tree/main/integrations/antigravity)** — MIT 开源的 Agent Team 定义与任务执行工具，将可复用的 4 文件 Team 资产编译为原生 Antigravity 插件包（含主控 Leader、只读调查员与独立审查员）。 `Subagents + Skills + Rules`
+- 🟢 **[CCL Skills](https://github.com/ccoalm/ccl-skills)** — Apache-2.0 插件：33 个技能，覆盖规划、排错、测试与评审；钩子要求改动在 Git worktree 中进行，合并前须经用户同意。评审可能把改动发给本机已装的其他 AI CLI。`Skills + Hooks`
 
 ### 云原生运维与常驻个人智能体助手
 
