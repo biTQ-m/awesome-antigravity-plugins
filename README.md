@@ -295,6 +295,7 @@ Check the icon beside each entry before installing. Plugins can run shell comman
 - 🔵 **[StarVeil AI Comic Studio](https://github.com/gdfsdjj145/starveil-comic-skill)** — MIT suite of 6 comic and webtoon `SKILL.md` skills, zero-dependency CLI, and hosted Streamable HTTP MCP (`https://starveilai.com/api/mcp`) for character-locked manga, bounding-box bubble repair, 6-language typesetting, and 5s voiced anime shots (free first page). `MCP + 6 Skills + CLI`
 - 🔵 **[ImagineArt](https://github.com/imagine-art/skills)** — MIT Antigravity plugin with 7 skills connecting the hosted ImagineArt MCP over OAuth to make app icons, hero images, game sprites, store screenshots, video loops, voiceovers and sound effects; each skill quotes credits and waits for approval before generating. `MCP + Skills`
 - 🔵 **[playsector](https://github.com/natanr123/playsector)** — MIT plugin and `SKILL.md` for named Playwright sessions that stay signed in: one isolated Chrome profile per account, several accounts at once over loopback CDP, sign-ins done by the person in a window without a debugging port, and storage-state export. `Cross-Platform · Skill + CLI`
+- 🔵 **[Magic Hour](https://magichour.ai/mcp)** ([Repo](https://github.com/magichourhq/skills)) — MIT plugin with 23 skills to make and edit videos, images and audio: image to video, face swap, lip sync, dubbing and Remotion scenes. Connect Magic Hour's hosted MCP or CLI separately to generate; jobs use Magic Hour credits. `Skills`
 
 ---
 
