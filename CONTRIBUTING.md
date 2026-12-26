@@ -20,7 +20,12 @@ Before opening a Pull Request or Issue, please verify that the project meets the
 
 ## Formatting & Parity Rules
 
-1. **Bilingual Section-Level Parity**: Add your entry to **both** [`README.md`](./README.md) (English) and [`README_CN.md`](./README_CN.md) (Simplified Chinese) under the **exact same category and `###` sub-section** and at the **exact same relative position**.
+1. **Bilingual Section-Level Parity**. Choose one `###` subcategory by the plugin's main use. Add it once in the same position in [`README.md`](./README.md) and [`README_CN.md`](./README_CN.md). Community bullets come first, followed by a table for Marketplace entries. Use the Catalog ID for each Marketplace row.
+   ```markdown
+   | Plugin | Catalog ID | Highlights |
+   | :--- | :--- | :--- |
+   | 🛡️ **Plugin Name** | `antigravity-plugins-partners/plugin/plugin-name` | A short description of the main use. |
+   ```
 2. **Single-Line Bullet Structure & Security Tier Icon**: Prefix each bullet with its matching security/scope icon (`🟢` standard sandboxed surface, `🔵` runtime CDP / OS GUI / remote gateway / multi-account switcher, `🟡` client `.asar` patcher or bundled binary, `🛡️` official vendor), use ` — ` surrounded by spaces, and end with **one** backtick metadata chip:
    ```markdown
    - 🟢 **[Plugin Name](https://github.com/owner/repo)** — Concise 1–2 sentence objective description highlighting what it solves and key capabilities. `macOS · Aux Pane Sidecar + Skill`
@@ -42,7 +47,7 @@ The website reads both READMEs directly. For a local preview, run `python3 scrip
 
 ## 中文投稿简明规范
 
-1. **双语同节同序**：请在 [`README.md`](./README.md) 与 [`README_CN.md`](./README_CN.md) 对应一级分类及 `###` 子分类下的**完全相同位置**同步补充英文与简体中文条目；若与已有插件同名，请补充作者后缀 `(\`github-handle\`)`。
+1. **双语同节同序**。按插件的主要用途选择一个 `###` 子分类，在 [`README.md`](./README.md) 与 [`README_CN.md`](./README_CN.md) 的相同位置各收录一次。每组先列社区插件，再用表格列出应用市场扩展及其 Catalog ID。若与已有插件同名，请补充作者后缀 `(\`github-handle\`)`。
 2. **单行精炼格式与安全图标**：行首标注权限与安全等级图标（`🟢` 标准沙箱扩展、`🔵` CDP 注入 / 系统级 GUI / 远程网关 / 多账号切换、`🟡` 客户端改包补丁或含预编译二进制、`🛡️` 官方认证；完整分级与 `S000`–`S005` / `A001`–`A008` 自动巡检规则详见 [`SECURITY.md`](./SECURITY.md#安全策略与权限分级规范简体中文)），使用 ` — `（前后各留一个半角空格）连接名称与客观简介，破折号后的简介加标签长度控制在英文 **≤ 300 字符**、中文 **≤ 180 字符**；正文内不使用 `**加粗**` 或主观宣传用语（如「高人气」「最强」「终极」），句末统一保留**单个**反引号形态标签（如 `` `macOS · Aux Pane Sidecar + Skill` ``）。
 3. **本地一键校验**：提交前运行 `python3 scripts/validate.py`，确保双语章节级对齐、同名消歧、字数上限、标签规范与目录锚点 100% 通过校验。
 

@@ -27,10 +27,14 @@ TIERS = {
 TYPES = {
     "sidecar": ("UI Sidecar", "辅助面板", r"sidecar|aux[_ ]pane|sidebar"),
     "mcp": ("MCP", "MCP", r"\bmcp\b|ui://"),
+    "mcp-app": ("MCP App", "MCP 应用", r"\bmcp apps?\b|ui://"),
     "hud": ("HUD & status", "悬浮窗与状态栏", r"hud|status ?line|menu bar|floating overlay"),
-    "skills": ("Skills & agents", "技能与子代理", r"skill|subagent|swarm"),
-    "themes": ("Themes & languages", "主题与语言", r"theme|locali[sz]ation|rtl|zh-|translation pack"),
-    "marketplace": ("Marketplace", "应用市场", ""),
+    "skills": ("Skills & agents", "技能与子代理", r"skill|sub-?agent|swarm"),
+    "hooks": ("Hooks & rules", "钩子与规则", r"\b(?:hooks?|rules?)\b|agents\.md"),
+    "cli": ("CLI & TUI", "命令行", r"\b(?:cli|tui)\b"),
+    "acp": ("ACP", "ACP", r"\bacp\b|agent client protocol"),
+    "desktop": ("Desktop & IDE", "桌面应用与 IDE", r"\bdesktop\b|ide extension|cross-platform gui|swift app|windows tray"),
+    "themes": ("Themes & languages", "主题与语言", r"\bthemes?\b|locali[sz]ation|\brtl\b|translation pack"),
 }
 
 
@@ -74,11 +78,21 @@ class Plugin:
 
     @property
     def types(self) -> list[str]:
-        text = f"{self.name} {self.tag} {self.plain}".lower()
-        matches = [key for key, (_, _, pattern) in TYPES.items() if pattern and re.search(pattern, text)]
-        if self.catalog_id:
-            matches.append("marketplace")
-        return matches
+        title = self.name.split(" (`")[0]
+        metadata = f"{title} {self.tag}".lower()
+        text = f"{metadata} {self.plain.lower()}"
+        # Descriptions often mention host CLIs, UI themes or service rules in passing.
+        # Marketplace rows have descriptions but no metadata tags.
+        fields = {
+            "cli": text if self.catalog_id else metadata,
+            "hooks": metadata,
+            "desktop": self.tag.lower(),
+            "themes": f"{self.category.lower()} {metadata}",
+        }
+        return [
+            key for key, (_, _, pattern) in TYPES.items()
+            if re.search(pattern, fields.get(key, text))
+        ]
 
 
 def parse_catalog(path) -> list[Plugin]:

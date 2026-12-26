@@ -3,9 +3,12 @@ const all = selector => [...document.querySelectorAll(selector)];
 const zh = document.documentElement.lang === "zh-CN";
 const cards = all(".cards .card");
 const categories = all("#categories button");
+const groups = all("#groups button[data-parent]");
 const search = find("#search");
+const sourceFilter = find("#source");
 const typeFilter = find("#type");
 const tierFilter = find("#tier");
+const filters = [sourceFilter, typeFilter, tierFilter];
 const directory = find("#finder-window");
 const dialog = find("dialog");
 const language = new URL(find("#language").href);
@@ -14,6 +17,7 @@ const savedKey = "antigravity.saved";
 const url = new URL(location.href);
 const params = url.searchParams;
 let category = params.get("category") || "";
+let group = params.get("group") || "";
 let page = Number(params.get("page")) || 1;
 let view = params.get("view") === "list" ? "list" : "grid";
 let saved = new Set();
@@ -30,7 +34,8 @@ function notify(message) {
 
 function syncUrl(hash = "") {
   const state = {
-    q: search.value.trim(), category, type: typeFilter.value, tier: tierFilter.value,
+    q: search.value.trim(), category, group, source: sourceFilter.value,
+    type: typeFilter.value, tier: tierFilter.value,
     page: page > 1 ? page : "", view: view === "list" ? view : "",
   };
   for (const [key, value] of Object.entries(state)) {
@@ -71,14 +76,32 @@ function paginate(total) {
   }
 }
 
+function renderGroups(total, counts) {
+  const menu = find("#groups");
+  menu.hidden = !groups.some(button => button.dataset.parent === category);
+  if (menu.hidden) return;
+  const allGroups = menu.querySelector('[data-group=""]');
+  allGroups.setAttribute("aria-pressed", !group);
+  allGroups.querySelector("small").textContent = total || 0;
+  for (const button of groups) {
+    button.hidden = button.dataset.parent !== category;
+    if (button.hidden) continue;
+    const key = button.dataset.group;
+    button.setAttribute("aria-pressed", key === group);
+    button.querySelector("small").textContent = counts[key] || 0;
+  }
+}
+
 function render() {
   const terms = search.value.trim().toLowerCase().split(/\s+/);
   const matches = [];
   const counts = {"": 0, saved: 0, featured: 0};
+  const groupCounts = {};
   for (const card of cards) {
     const data = card.dataset;
     const isSaved = saved.has(data.key);
     card.querySelector(".save").setAttribute("aria-pressed", isSaved);
+    if (sourceFilter.value && data.source !== sourceFilter.value) continue;
     if (tierFilter.value && data.tier !== tierFilter.value) continue;
     if (typeFilter.value && !data.types.split(" ").includes(typeFilter.value)) continue;
     if (!terms.every(term => data.search.includes(term))) continue;
@@ -86,8 +109,13 @@ function render() {
     counts[data.category] = (counts[data.category] || 0) + 1;
     if (isSaved) counts.saved++;
     if (card.hasAttribute("data-featured")) counts.featured++;
-    if (!category || category === data.category || (category === "saved" && isSaved)
-        || (category === "featured" && card.hasAttribute("data-featured"))) matches.push(card);
+    if (category === data.category) {
+      groupCounts[data.group] = (groupCounts[data.group] || 0) + 1;
+      if (!group || group === data.group) matches.push(card);
+    } else if (!category || (category === "saved" && isSaved)
+        || (category === "featured" && card.hasAttribute("data-featured"))) {
+      matches.push(card);
+    }
   }
   const total = Math.ceil(matches.length / pageSize);
   page = Math.max(1, Math.min(Math.trunc(page), total));
@@ -99,13 +127,18 @@ function render() {
     button.querySelector("small").textContent = counts[key] || 0;
     if (key === category) {
       const label = button.querySelector("span").textContent;
-      find("#heading").textContent = label;
+      const isSearch = !category && search.value.trim();
+      find("#heading").textContent = isSearch ? (zh ? "搜索结果" : "Search results") : label;
       find(".mobile-categories span").textContent = label;
     }
   }
+  renderGroups(counts[category], groupCounts);
+  for (const select of filters) {
+    select.parentElement.dataset.label = select.selectedOptions[0].text;
+  }
   find("#count").textContent = matches.length;
   find(".mobile-categories small").textContent = matches.length;
-  find(".toolbar .reset").hidden = !(search.value || typeFilter.value || tierFilter.value);
+  find(".heading-row .reset").hidden = !(search.value || sourceFilter.value || typeFilter.value || tierFilter.value);
   find("#empty").hidden = matches.length > 0;
   const emptySaved = category === "saved" && !saved.size;
   find("#empty h3").textContent = emptySaved ? (zh ? "收藏夹还是空的" : "No saved plugins yet")
@@ -113,6 +146,7 @@ function render() {
   find("#empty p").textContent = emptySaved ? (zh ? "点击卡片右上角的书签即可收藏。" : "Use the bookmark on a card to save it here.")
     : (zh ? "换个关键词或清空筛选后再试。" : "Try another keyword or clear the filters.");
   find(".cards").dataset.view = view;
+  find(".cards").classList.toggle("in-group", Boolean(group));
   for (const button of all("button[data-view]")) button.setAttribute("aria-pressed", button.dataset.view === view);
   paginate(total);
   syncUrl();
@@ -162,7 +196,12 @@ async function copy(text) {
 }
 
 for (const button of all("button[aria-controls]")) {
-  button.onclick = () => button.setAttribute("aria-expanded", button.getAttribute("aria-expanded") !== "true");
+  button.onclick = () => {
+    const expand = button.getAttribute("aria-expanded") !== "true";
+    collapseMenus();
+    button.setAttribute("aria-expanded", expand);
+    if (expand && button.matches(".menu")) find("#links a").focus({preventScroll: true});
+  };
 }
 
 function collapseMenus() {
@@ -176,11 +215,23 @@ document.addEventListener("click", event => {
   if (button?.matches(".copy")) return copy(button.dataset.copy);
   if (button?.matches(".save")) return toggleBookmark(button.closest(".card"));
   if (button?.matches(".reset")) {
-    search.value = typeFilter.value = tierFilter.value = category = "";
+    search.value = sourceFilter.value = typeFilter.value = tierFilter.value = "";
+    category = group = "";
     return filter();
   }
   if (button?.matches("[data-category]")) {
     category = button.dataset.category;
+    group = "";
+    return filter();
+  }
+  if (button?.matches("[data-group]")) {
+    group = button.dataset.group;
+    return filter();
+  }
+  if (button?.matches(".topic")) {
+    const data = button.closest(".card").dataset;
+    category = data.category;
+    group = data.group;
     return filter();
   }
   if (button?.matches("[data-view]")) {
@@ -202,7 +253,7 @@ document.addEventListener("click", event => {
 });
 
 dialog.onclose = () => syncUrl();
-search.oninput = typeFilter.onchange = tierFilter.onchange = filter;
+search.oninput = sourceFilter.onchange = typeFilter.onchange = tierFilter.onchange = filter;
 document.addEventListener("keydown", event => {
   if (dialog.open) return;
   if (((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k")
@@ -211,7 +262,10 @@ document.addEventListener("keydown", event => {
     search.focus();
     search.select();
   }
-  if (event.key === "Escape") collapseMenus();
+  if (event.key === "Escape") {
+    find("button[aria-expanded=true]")?.focus();
+    collapseMenus();
+  }
 });
 
 try {
@@ -220,23 +274,32 @@ try {
   saved = new Set();
 }
 search.value = params.get("q") || "";
+if (!navigator.platform.startsWith("Mac")) find(".search kbd").textContent = "Ctrl K";
 if (!zh && window.innerWidth <= 355) search.placeholder = "Search plugins or tags…";
-typeFilter.value = params.get("type") || "";
-tierFilter.value = params.get("tier") || "";
-if (typeFilter.selectedIndex < 0) typeFilter.selectedIndex = 0;
-if (tierFilter.selectedIndex < 0) tierFilter.selectedIndex = 0;
-if (!categories.some(button => button.dataset.category === category)) category = "";
+for (const select of filters) {
+  select.value = params.get(select.id) || "";
+  if (select.selectedIndex < 0) select.selectedIndex = 0;
+}
 let hash = location.hash.slice(1);
 try {
   hash = decodeURIComponent(hash);
 } catch {
   hash = "";
 }
-const anchor = document.getElementById(hash);
-const legacy = hash && cards.find(card => card.dataset.slugs.split(" ").includes(hash));
-if (legacy) category = legacy.dataset.category;
+const anchor = document.getElementById(location.hash.slice(1)) || document.getElementById(hash);
+const categoryLinks = JSON.parse(find("#category-links").textContent);
+const section = Object.hasOwn(categoryLinks, hash);
+if (section) [category, group = ""] = categoryLinks[hash];
 if (hash === "spotlight-window") category = "featured";
+// Old links used Marketplace as both a category and a plugin type.
+if (params.get("type") === "marketplace" || category === "marketplace") sourceFilter.value = "marketplace";
+if (category === "community") {
+  category = "research";
+  group = "community-guides";
+}
+if (!categories.some(button => button.dataset.category === category)) category = "";
+if (!groups.some(button => button.dataset.parent === category && button.dataset.group === group)) group = "";
 document.documentElement.classList.add("ready");
 render();
 if (anchor?.matches(".guide, .card")) openDialog(anchor);
-else if (legacy || hash === "finder-window" || hash === "spotlight-window") directory.scrollIntoView();
+else if (section || hash === "finder-window" || hash === "spotlight-window") directory.scrollIntoView();

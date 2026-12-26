@@ -4,15 +4,18 @@
 from __future__ import annotations
 
 import argparse
-from collections import Counter
+from collections import Counter, defaultdict
 from datetime import datetime, timezone
 import html
+from itertools import zip_longest
 import json
 import os
 from pathlib import Path
 import re
 import shutil
 from string import Template
+from urllib.parse import quote
+from zlib import crc32
 
 if __package__:
     from .catalog import TIERS, TYPES, Plugin, github_slug, parse_catalog
@@ -27,37 +30,67 @@ REPO_URL = "https://github.com/biTQ-m/awesome-antigravity-plugins"
 OG_IMAGE_URL = "https://opengraph.githubassets.com/1/biTQ-m/awesome-antigravity-plugins"
 
 CATEGORIES = {
-    "Desktop UI, Auxiliary Pane & HUDs": ("desktop", "monitor", "Desktop UI", "桌面与面板"),
-    "Telemetry, Context Window & Statuslines": ("telemetry", "pulse", "Usage & telemetry", "用量与监控"),
-    "Performance, Memory, Workflow & Swarm Orchestration": ("workflows", "flow", "Workflows", "工作流与记忆"),
-    "Browser, Computer Use & Creative Automation": ("automation", "globe", "Automation", "自动化"),
-    "Cross-Agent Bridges, ACP & Remote Control": ("bridges", "link", "Agent bridges", "跨智能体桥接"),
-    "Official & Partner Marketplace Catalog": ("marketplace", "store", "Marketplace", "应用市场"),
-    "Skill Suites & Plugin Authoring Toolkits": ("skills", "spark", "Skills & toolkits", "技能与工具包"),
-    "Environment & Multi-Account Managers": ("environment", "settings", "Environments", "环境与账号"),
-    "Localization, Themes & Accessibility": ("themes", "palette", "Themes & languages", "主题与语言"),
-    "Ecosystem Trackers & Community Websites": ("community", "users", "Community resources", "社区资源"),
+    "Desktop tools": ("desktop", "monitor"),
+    "Themes & languages": ("themes", "palette"),
+    "Usage & quotas": ("telemetry", "pulse"),
+    "Chats & memory": ("memory", "list"),
+    "Agent workflows": ("workflows", "users"),
+    "Bridges & remote": ("bridges", "link"),
+    "Developer tools": ("development", "code"),
+    "Testing & security": ("quality", "shield"),
+    "Cloud & data": ("cloud", "cloud"),
+    "Automation": ("automation", "flow"),
+    "Design & media": ("creative", "spark"),
+    "Docs & research": ("research", "magnifier"),
+    "Work & business": ("business", "store"),
+    "Skills & plugins": ("skills", "layers"),
+    "Accounts & setup": ("environment", "settings"),
 }
+# Numeric links used to refer to README positions. Freeze those IDs across moves.
+LEGACY_LINKS = json.loads(Path(__file__).with_name("legacy_links.json").read_text(encoding="utf-8"))
+ITEM_IDS = {key: f"item-{n}" for n, key in enumerate(LEGACY_LINKS["items"], 1)}
 FEATURED = {
     "https://github.com/bitq-m/agy-floating-hud",
     "https://github.com/bitq-m/agy-pin-projects",
     "https://github.com/bitq-m/agy-postman",
 }
 ART = {
-    "screen": "hud|monitor|telemetry|usage|quota|status|tracker",
-    "folder": "pinboard|bookmark|finder|workspace|project|file",
-    "speaker": "reader|audio|speech",
-    "microphone": "voice|mic|dictat",
-    "cat": "agy pet|companion|mascot",
-    "game": "pet|game|simulator|android",
-    "alien": "atom|swarm|agent|bot",
+    "screen": "hud|monitor|telemetry|status|vitals",
+    "folder": r"pinboard|bookmark|finder|workspace|project|\bfile",
+    "speaker": "reader|audio|speech|podcast",
+    "microphone": r"\bvoice|\bmic\b|dictat",
+    "cat": "agy pet|mascot",
+    "game": r"\bpet\b|game|simulator|android",
     "bell": "chime|notif|alert",
-    "window": "studio|preview|web|sidecar|browser|panel",
+    "data": r"\bdb\b|database|memory|mongodb|sql|supabase|databricks",
+    "key": "auth|account|login|credential|ssh",
+    "shield": r"guard|shield|security|\breview|audit|sentry",
+    "chart": "chart|dashboard|analytics|token|radar|metrics|graph|usage|quota|tracker",
+    "mail": "mail|inbox",
+    "chat": "telegram|chat|remote|messag|conversation|prompt",
+    "cloud": "cloud|deploy|hosting|firebase|vercel",
+    "palette": "theme|design|font|image|figma|canva|styling",
+    "globe": r"locali[sz]|language|translat|\brtl\b|\bcn\b|chinese|zh-|\bmaps",
+    "bolt": "fast|speed|power|automat|workflow|latency",
+    "window": "studio|preview|web|sidecar|browser|panel|editor|terminal|dock",
+    "book": r"docs?\b|knowledge|note|research|handbook|session|literature",
+    "tool": "tool|forge|workbench|harness|sdk|kit|debug",
+    "gear": "config|switch|setup|environment|manager",
+    "alien": "atom|swarm|agent|bot|assistant",
+    "spark": "skill|gemini|extension",
 }
 
 
-def icon(symbol: str, style: str = "icon") -> str:
-    return f'<svg class="{style}" aria-hidden="true"><use href="#{symbol}"/></svg>'
+def plugin_art(entry: Plugin) -> str:
+    for text in (entry.name, entry.tag, entry.plain):
+        for symbol, pattern in ART.items():
+            if re.search(pattern, text, re.I):
+                return symbol
+    return "box"
+
+
+def icon(symbol: str) -> str:
+    return f'<svg class="icon" aria-hidden="true"><use href="#{symbol}"/></svg>'
 
 
 def inline_markdown(text: str) -> str:
@@ -67,18 +100,44 @@ def inline_markdown(text: str) -> str:
     return re.sub(r"\[([^]]+)\]\((https?://[^)<]+)\)", r'<a href="\2" target="_blank" rel="noopener">\1</a>', escaped)
 
 
-def render_card(position: int, entry: Plugin, other: Plugin, zh: bool) -> str:
+def item_id(entry: Plugin) -> str:
+    return ITEM_IDS.get(entry.key) or "plugin-" + quote(entry.key.removeprefix("https://github.com/"))
+
+
+def group_key(heading: str) -> str:
+    return re.sub("-+", "-", github_slug(heading))
+
+
+def browse_order(items: list[Plugin]) -> list[Plugin]:
+    """Show each category in turn, keeping README order within each one."""
+    by_category = defaultdict(list)
+    for item in items:
+        by_category[item.category].append(item)
+    rows = zip_longest(*by_category.values())
+    return [item for row in rows for item in row if item is not None]
+
+
+def render_card(entry: Plugin, other: Plugin, zh: bool) -> str:
     english = other if zh else entry
-    category, _, _, _ = CATEGORIES[english.category]
+    category, _ = CATEGORIES[english.category]
+    group = group_key(english.group)
+    source = "marketplace" if entry.catalog_id else "community"
+    anchor = html.escape(item_id(entry))
     tier, tier_en, tier_zh = TIERS[entry.icon]
     title = html.escape(entry.name.split(" (`")[0])
     author = html.escape(entry.author)
-    art = next((key for key, pattern in ART.items() if re.search(pattern, english.name, re.I)), "box")
-    tags = re.split(r"\s*[·+]\s*", entry.tag) if entry.tag else ["Marketplace"]
-    chips = "".join(f"<span>{html.escape(tag)}</span>" for tag in tags if tag)
+    art = plugin_art(english)
+    tags = [tag for tag in re.split(r"\s*[·+]\s*", entry.tag) if tag]
+    if entry.catalog_id:
+        tags = ["应用市场" if zh else "Marketplace"]
+    chips = "".join(f"<span>{html.escape(tag)}</span>" for tag in tags)
+    if len(tags) > 1:
+        remaining = html.escape(", ".join(tags[1:]))
+        chips += f'<span class="more-tags" title="{remaining}">+{len(tags) - 1}</span>'
     terms = " ".join([entry.key, entry.url, entry.extra_ids, other.extra_ids, entry.name, other.name,
                       entry.category, other.category, entry.group, other.group, entry.tag, other.tag,
-                      entry.plain, other.plain, entry.author, tier_en, tier_zh])
+                      entry.plain, other.plain, entry.author, tier_en, tier_zh,
+                      "Marketplace 应用市场" if entry.catalog_id else "Community 社区插件"])
     copy_value = entry.catalog_id or entry.url
     copy_label = "复制链接" if zh else "Copy link"
     if entry.catalog_id:
@@ -103,17 +162,18 @@ def render_card(position: int, entry: Plugin, other: Plugin, zh: bool) -> str:
     context = " / ".join(stripped.replace("`", "") for stripped in (entry.category, entry.group) if stripped)
     bookmark = "收藏" if zh else "Save"
     return f"""
-    <article class="card" id="item-{position}" data-key="{html.escape(entry.key)}" data-category="{category}"
+    <article class="card" id="{anchor}" data-key="{html.escape(entry.key)}" data-category="{category}"
+      data-group="{group}" data-source="{source}"
       data-tier="{tier}" data-types="{' '.join(english.types)}" data-search="{html.escape(terms.lower())}"
-      data-slugs="{github_slug(entry.category)} {github_slug(entry.group)}" {'data-featured' if entry.key in FEATURED else ''}>
+      {'data-featured' if entry.key in FEATURED else ''}>
       <div class="card-head">
-        {icon("art-" + art, "pixel")}
-        <div><h3><a class="details" href="#item-{position}">{title}</a></h3><span class="author">{author}</span></div>
+        <span class="pixel pixel-{art}" aria-hidden="true"></span>
+        <div><h3><a class="details" href="#{anchor}">{title}</a></h3><span class="author">{author}</span></div>
         <button class="save enhanced" aria-pressed="false" aria-label="{bookmark} {title}" title="{bookmark}">{icon("bookmark")}</button>
       </div>
       <div class="context">{html.escape(context)}</div>
       <p class="description">{inline_markdown(entry.description)}</p>
-      <div class="tags">{chips}</div>
+      <div class="tags"><button class="topic enhanced" title="{html.escape(context)}">{html.escape(entry.group)}</button>{chips}</div>
       <div class="reference"><code>{html.escape(copy_value)}</code> {html.escape(entry.extra_ids)} {extra_link}</div>
       <div class="card-bottom">
         <a class="tier" href="#security-banner">{icon('alert' if tier == 'alert' else 'shield')}{tier_zh if zh else tier_en}</a>
@@ -138,24 +198,45 @@ def render_page(*, lang: str, site_url: str, items: list[Plugin], translations: 
     english = translations if zh else items
     counts = Counter(entry.category for entry in english)
     navigation = []
-    for heading, count in counts.items():
-        key, symbol, label, chinese = CATEGORIES[heading]
+    group_buttons = []
+    links = {slug: [key] for slug, key in LEGACY_LINKS["categories"].items()}
+    labels = {}
+    groups = {}
+    chinese = items if zh else translations
+    for en, cn in zip(english, chinese, strict=True):
+        labels[en.category] = cn.category
+        groups[en.category, en.group] = cn.group
+    for heading, translation in labels.items():
+        key, symbol = CATEGORIES[heading]
+        label = translation if zh else heading
+        links[github_slug(heading)] = links[github_slug(translation)] = [key]
         navigation.append(
-            f'<button data-category="{key}">{icon(symbol)}<span>{chinese if zh else label}</span><small>{count}</small></button>'
+            f'<button data-category="{key}">{icon(symbol)}<span>{html.escape(label)}</span><small>{counts[heading]}</small></button>'
         )
-    types = "".join(f'<option value="{key}">{labels[int(zh)]}</option>' for key, labels in TYPES.items())
+    for (heading, subgroup), translation in groups.items():
+        parent, _ = CATEGORIES[heading]
+        group = group_key(subgroup)
+        label = translation if zh else subgroup
+        links[github_slug(subgroup)] = links[github_slug(translation)] = [parent, group]
+        group_buttons.append(
+            f'<button data-parent="{parent}" data-group="{group}" hidden>{html.escape(label)} <small></small></button>'
+        )
+    types = "".join(f'<option value="{key}">{html.escape(chinese if zh else label)}</option>'
+                    for key, (label, chinese, _) in TYPES.items())
     tiers = "".join(f'<option value="{key}">{chinese if zh else label}</option>' for key, label, chinese in TIERS.values())
-    cards = "".join(render_card(index, entry, other, zh) for index, (entry, other) in
-                    enumerate(zip(items, translations, strict=True), 1))
+    cards = "".join(render_card(entry, other, zh) for entry, other in zip(items, translations, strict=True))
     template = (SITE / "index.html").read_text(encoding="utf-8")
     localized = re.sub(r"\{\{([^|{}]+)\|([^{}]+)}}", lambda match: match[2 if zh else 1], template)
     return Template(localized).substitute(
         lang=lang, title=title, description=description, schema=schema, verification=html.escape(gsc_token),
         base=html.escape(site_url), canonical=html.escape(page_url), repo=REPO_URL,
         locale="zh_CN" if zh else "en_US", image=OG_IMAGE_URL, prefix="../" if zh else "./",
+        css_version=crc32((SITE / "directory.css").read_bytes()),
+        js_version=crc32((SITE / "directory.js").read_bytes()),
         icons=(SITE / "icons.svg").read_text(encoding="utf-8"),
         total=total, marketplace=market_count, community=total - market_count,
         featured=sum(entry.key in FEATURED for entry in items), categories="\n".join(navigation),
+        groups="\n".join(group_buttons), category_links=json.dumps(links, ensure_ascii=False),
         types=types, tiers=tiers, cards=cards,
     )
 
@@ -229,7 +310,7 @@ def build_json_ld(
 
     list_elements = []
     for pos, it in enumerate(items, start=1):
-        entry_url = it.url or f"{page_url}#item-{pos}"
+        entry_url = it.url or f"{page_url}#{item_id(it)}"
         list_elements.append(
             {
                 "@type": "ListItem",
@@ -336,8 +417,8 @@ def build_llms_txt(site_url: str, items: list[Plugin]) -> str:
         "",
         "## Plugin directory",
     ]
-    for position, item in enumerate(items, 1):
-        target = item.url or f"{site_url}/#item-{position}"
+    for item in items:
+        target = item.url or f"{site_url}/#{item_id(item)}"
         lines.append(f"- [{item.name}]({target}) ({TIERS[item.icon][1]}) {item.catalog_id} {item.plain}")
     return "\n".join(lines) + "\n"
 
@@ -361,8 +442,8 @@ def main() -> int:
     out_dir = Path(args.out).resolve()
     iso_date = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
-    en_items = parse_catalog(ROOT / "README.md")
-    zh_items = parse_catalog(ROOT / "README_CN.md")
+    en_items = browse_order(parse_catalog(ROOT / "README.md"))
+    zh_items = browse_order(parse_catalog(ROOT / "README_CN.md"))
     if not en_items or [(entry.key, entry.icon) for entry in en_items] != [(entry.key, entry.icon) for entry in zh_items]:
         parser.error("Catalogs are empty or out of sync. Run python3 scripts/validate.py for details.")
 
@@ -397,7 +478,7 @@ def main() -> int:
     (out_dir / ".nojekyll").write_text("", encoding="utf-8")
 
     shutil.copy2(ROOT / "assets" / "banner.svg", out_dir / "assets" / "banner.svg")
-    for asset in ("directory.css", "directory.js"):
+    for asset in ("directory.css", "directory.js", "sky.webp", "plugins.png", "geist-latin.woff2", "geist-LICENSE.txt"):
         shutil.copy2(SITE / asset, out_dir / "assets" / asset)
     for gfile in (ROOT / "assets").glob("google*.html"):
         shutil.copy2(gfile, out_dir / gfile.name)
