@@ -265,7 +265,7 @@
 - 🟢 **[Antigravity Status Monitor](https://github.com/rimenine/antigravity-status-monitor)** — 实时追踪 Agent 执行阶段、Lifecycle Hooks 与上游连通性的 Sidecar，快速区分正常思考与静默卡顿。`Sidecar + Hooks`
 - 🟢 **[Ostrakon](https://github.com/ostrakon-app/antigravity-plugin)** — 通过生命周期钩子将会话、轮次、工具、MCP、子代理与技能事件（含 Token 计数与成本估算）发送到你自托管的 Ostrakon 服务器用于看板；未配置 API 地址与密钥前不发送任何数据。`Hooks + Skill`
 - 🔵 **[Mission Control for Antigravity](https://github.com/todd866/antigravity-mission-control)** — 图形化 Antigravity 多会话控制中心（MCP App）：支持单轮 AI 摘要简报、跨 Mac 会话协同（`agy-status` / `agy-relay`）与 Flash / Carbon / Neon 自适应 AI Commander。`MCP App + CLI`
-- 🟡 **[Found Issues](https://github.com/AltDoug/found-issues)** — 把 Agent 发现但未处理的 Bug 记入仓库中的一份 Markdown 清单，并在后续 `agy` 会话中提醒；清单与 Claude Code、Codex 共用，后两者可据此修复。含预编译 Rust CLI（`MIT`）。`Cross-Platform · Hook + Skills + CLI`
+- 🟡 **[Found Issues](https://github.com/AltDoug/found-issues)** — 把 Agent 发现但未处理的 Bug 记入仓库中的一份 Markdown 清单，并在后续 `agy` 会话中提醒；可按需由一个子 Agent 修复、另一个复查，并创建 Pull Request。含预编译 Rust CLI（`MIT`）。`Cross-Platform · Hook + Skills + CLI`
 
 ---
 

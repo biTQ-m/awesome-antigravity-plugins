@@ -265,7 +265,7 @@ Check the icon beside each entry before installing. Plugins can run shell comman
 - 🟢 **[Antigravity Status Monitor](https://github.com/rimenine/antigravity-status-monitor)** — Real-time Sidecar tracking agent phases, Lifecycle Hooks, and upstream reachability to distinguish active work from silent hangs. `Sidecar + Hooks`
 - 🟢 **[Ostrakon](https://github.com/ostrakon-app/antigravity-plugin)** — Lifecycle hooks that send session, turn, tool, MCP, subagent and skill events, with token counts and estimated cost, to your own self-hosted Ostrakon server for dashboards. Nothing is sent until you set its API URL and key. `Hooks + Skill`
 - 🔵 **[Mission Control for Antigravity](https://github.com/todd866/antigravity-mission-control)** — Live pictorial Mission Control cockpit (MCP App), turn-aware AI briefings, cross-Mac relay (`agy-status` / `agy-relay`), and adaptive Flash/Carbon/Neon AI Commander for coordinating Antigravity agents. `MCP App + CLI`
-- 🟡 **[Found Issues](https://github.com/AltDoug/found-issues)** — Writes bugs the agent notices but leaves alone into one Markdown list in the repo, and reminds later `agy` sessions. Claude Code and Codex share the list and can fix from it. Compiled Rust CLI, `MIT`. `Cross-Platform · Hook + Skills + CLI`
+- 🟡 **[Found Issues](https://github.com/AltDoug/found-issues)** — Writes bugs the agent notices but leaves alone into one Markdown list in the repo, and reminds later `agy` sessions. On request one subagent fixes an entry, a second checks it, and a pull request opens. Compiled Rust CLI, `MIT`. `Cross-Platform · Hook + Skills + CLI`
 
 ---
 
