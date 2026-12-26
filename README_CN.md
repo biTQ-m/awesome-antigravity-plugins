@@ -260,6 +260,7 @@
 - 🔵 **[Rush](https://github.com/phnx-labs/rush-mcp/tree/main/plugins/rush-cloud)**（[源码仓库](https://github.com/phnx-labs/rush-mcp)） — MIT 许可的插件（位于 `plugins/rush-cloud`），接入托管的 Rush MCP 服务（OAuth 或 API key；商业服务），附带 6 个技能：把任务交给云端智能体并取回 PR、报告、文件或答案，并行运行多个任务，保存可复用的智能体。`MCP + Skills`
 - 🔴 **[SeedTopic MCP](https://seedtopic.com/api-docs#mcp)**（[源码仓库](https://github.com/Pocketaigc/seedtopic-mcp)） — MIT 零依赖 Python 3.10+ stdio MCP 服务（v0.1.1，含非 root Dockerfile 与 Antigravity 配置生成），封装 SeedTopic API v1 共 7 项工具：免费版规与风险预检、幂等 Reddit 发帖/评论/楼主回复（商业 API Key）。`Local MCP · Python/Docker`
 - 🔵 **[Mario Radar](https://github.com/SimplibotAI/mario-plugin)** — MIT 插件，通过生命周期钩子与技能列出项目依赖的服务和软件包，并在会话启动时提示影响它们的数据泄露与严重漏洞；仅向远程服务发送名称，需免费账号。`Hooks + Skill`
+- 🔵 **[JOps for Jenkins](https://github.com/PerrinYong/jops-for-jenkins)** — 面向智能体的 Jenkins CI/CD 工程技能与零外部依赖 Go 1.24 命令行工具（`jops`，`Apache-2.0`），无需在 Jenkins 服务端增装插件即可完成流水线配置、紧凑构建跟进（减少约 90% 轮询噪音）、故障定位与制品核验。`Go CLI + Skill`
 
 ---
 
