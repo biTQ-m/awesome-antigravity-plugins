@@ -22,16 +22,21 @@ body:
     attributes:
       label: Category
       options:
-        - Desktop UI, Auxiliary Pane & HUDs
-        - Telemetry, Context Window & Statuslines
-        - Performance, Memory, Workflow & Swarm Orchestration
-        - Browser, Computer Use & Creative Automation
-        - Cross-Agent Bridges, ACP & Remote Control
-        - Official & Partner Marketplace Catalog
-        - Skill Suites & Plugin Authoring Toolkits
-        - Environment & Multi-Account Managers
-        - Localization, Themes & Accessibility
-        - Ecosystem Trackers & Community Websites
+        - Desktop tools
+        - Themes & languages
+        - Usage & quotas
+        - Chats & memory
+        - Agent workflows
+        - Bridges & remote
+        - Developer tools
+        - Testing & security
+        - Cloud & data
+        - Automation
+        - Design & media
+        - Docs & research
+        - Work & business
+        - Skills & plugins
+        - Accounts & setup
     validations:
       required: true
   - type: checkboxes

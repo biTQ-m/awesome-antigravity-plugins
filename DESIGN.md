@@ -1,6 +1,6 @@
 # Awesome Antigravity Plugins directory
 
-The directory opens with a search box, the number of community and Marketplace entries, and the first page of results. The README and the web directory use the same pixel-art landscape. On the web, the image fragment `banner.svg#landscape` hides the caption so the heading and controls can adapt to the available space.
+The directory opens with a search box, the number of community and Marketplace entries, and the first page of results. The web panorama frames search between the observatory and rocket on desktop. On narrow screens the landscape sits below the search field. The README uses `assets/banner.svg`.
 
 ## Local preview
 
@@ -18,25 +18,29 @@ Open [English](http://127.0.0.1:8000/) or [简体中文](http://127.0.0.1:8000/z
 
 | To change | Edit |
 | --- | --- |
-| Plugin entries, order, trust labels, descriptions | `README.md` and `README_CN.md` in matching positions |
+| Categories, subcategories, entries, order, trust labels and descriptions | `README.md` and `README_CN.md` in matching positions |
 | Supported Markdown formats and plugin types | `scripts/catalog.py` |
 | Entry checks, table of contents and language parity | `scripts/validate.py` |
-| Category labels, cards, featured entries, metadata and output paths | `scripts/build_site.py` |
+| Category keys and icons, cards, featured entries, metadata and output paths | `scripts/build_site.py` |
+| Historical heading links and numeric plugin IDs | `scripts/legacy_links.json` |
 | Page layout, bilingual text and guides | `site/index.html` |
 | Spacing, colors, responsive layouts | `site/directory.css` |
 | Search, filters, paging, bookmarks and dialogs | `site/directory.js` |
-| Illustrations and icons | `assets/banner.svg`, `site/favicon.svg`, `site/icons.svg` |
+| Web panorama, plugin illustrations, navigation icons and logo | `site/sky.webp`, `site/plugins.png`, `site/icons.svg`, `site/favicon.svg` |
 
-For a new category, add both section headings and their table links, map the English heading in `CATEGORIES`, and update the submission form in `.github/ISSUE_TEMPLATE/submit-plugin.yml`. Keep the category key stable so saved search URLs keep working.
+Each plugin appears once, under its primary task. A `##` heading supplies the category name and a `###` heading supplies the subcategory. The site takes both labels from each README and derives the shared `group` key from the English subheading by collapsing repeated hyphens in its GitHub slug.
+
+For a new category, add both section headings and their table links, map the English heading in `CATEGORIES`, and update the submission form in `.github/ISSUE_TEMPLATE/submit-plugin.yml`. Keep the category key stable so saved search URLs keep working. The order of `items` in `scripts/legacy_links.json` preserves old `#item-N` links. New entries get stable IDs from their repository URL or Marketplace ID.
 
 ## Interaction and layout
 
-- The static HTML contains every entry. JavaScript adds 24-item pages, a grid or list view, and full descriptions in a dialog. On smaller screens the category sidebar becomes a menu.
+- The static HTML cycles through the categories one entry at a time so the first page covers every category. Selecting a category reveals its entries in README order. JavaScript adds 24-item pages, a grid or list view, and full descriptions in a dialog. On smaller screens the category sidebar becomes a menu.
 - The template uses `{{English|简体中文}}` for paired labels and `$name` for values from the builder. Plugin data is escaped before insertion.
-- Search matches all space-separated words across both languages. Both pages classify plugin types from the English entry. The `q`, `category`, `type`, `tier`, `page` and `view` parameters travel with the language link.
+- Search matches all space-separated words across both languages. Both pages classify plugin types from the English entry. The `q`, `category`, `group`, `source`, `type`, `tier`, `page` and `view` parameters travel with the language link.
+- The source filter selects community or Marketplace entries within any task. Category and subcategory counts reflect search, source, type and trust filters.
 - Bookmarks use the repository URL or Marketplace ID and stay in the current browser. A link to the saved view opens the recipient's own bookmarks.
 - `⌘K`, `Ctrl+K` and `/` focus search. `Esc` closes the active dialog. Each trust label opens the same permissions guide. Flagged entries carry a warning and omit the copy action.
-- The palette uses warm paper `#f8f8f2`, dark ink `#232624` and orange `#ff773e`. Trust labels pair color with text. Pixel icons identify common plugin functions and share one inline SVG sprite.
+- The palette uses a pale background `#f7f9fc`, navy text `#131f36` and blue accents `#2856d9`. Trust labels pair color with text. The `ART` patterns in the builder map English names, tags and descriptions to 16-pixel illustrations in `plugins.png`. The `--tile` values in the stylesheet index this strip from zero.
 
 ## Before publishing
 

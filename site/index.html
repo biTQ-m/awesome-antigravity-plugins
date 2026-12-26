@@ -23,15 +23,17 @@
   <meta name="twitter:title" content="$title">
   <meta name="twitter:description" content="$description">
   <meta name="twitter:image" content="$image">
-  <link rel="stylesheet" href="${prefix}assets/directory.css">
-  <script defer src="${prefix}assets/directory.js"></script>
+  <link rel="preload" as="font" type="font/woff2" href="${prefix}assets/geist-latin.woff2" crossorigin>
+  <link rel="stylesheet" href="${prefix}assets/directory.css?v=$css_version">
+  <script defer src="${prefix}assets/directory.js?v=$js_version"></script>
   <script type="application/ld+json">$schema</script>
+  <script type="application/json" id="category-links">$category_links</script>
 </head>
 <body>
   $icons
   <header id="hero-window">
     <nav class="wrap" aria-label="{{Main|主导航}}">
-      <a class="brand" href="./"><img src="${prefix}favicon.svg" width="36" height="36" alt="">Awesome Antigravity</a>
+      <a class="brand" href="./"><img src="${prefix}favicon.svg" width="32" height="32" alt="">Awesome Antigravity</a>
       <div class="links" id="links">
         <a class="current" href="#finder-window">{{Directory|插件目录}}</a>
         <a href="#quickstart-window">{{Install guide|安装指南}}</a>
@@ -55,58 +57,67 @@
   </header>
   <main>
     <div class="hero">
-      <div class="scene"></div>
       <div class="wrap">
-        <h1>{{Plugin Directory|插件目录}}<span aria-hidden="true">_</span></h1>
+        <h1>{{Plugin Directory|插件目录}}</h1>
         <div class="stats">
-          <span><svg class="icon" aria-hidden="true"><use href="#box"/></svg><b>$total</b> {{plugins|款插件}}</span>
-          <span><svg class="icon" aria-hidden="true"><use href="#users"/></svg><b>$community</b> {{community|社区插件}}</span>
-          <span><svg class="icon" aria-hidden="true"><use href="#store"/></svg><b>$marketplace</b> {{marketplace|应用市场}}</span>
+          <span><svg class="icon" aria-hidden="true"><use href="#users"/></svg><b>$community</b> {{community plugins|款社区插件}}</span>
+          <span><svg class="icon" aria-hidden="true"><use href="#store"/></svg><b>$marketplace</b> {{Marketplace extensions|款应用市场扩展}}</span>
         </div>
         <label class="search enhanced">
           <svg class="icon" aria-hidden="true"><use href="#magnifier"/></svg>
           <input id="search" type="search" autocomplete="off" aria-keyshortcuts="Meta+k Control+k /"
-                 placeholder="{{Search plugins, authors, or tags…|搜索插件、作者或标签…}}" aria-label="{{Search plugins|搜索插件}}">
+                 placeholder="{{Search plugins, authors, or tags…|搜索插件、作者或标签…}}" aria-label="{{Search plugins|搜索插件}}" spellcheck="false">
           <kbd>⌘ K</kbd>
         </label>
       </div>
     </div>
     <div class="wrap directory" id="finder-window">
       <aside class="enhanced">
-        <div class="side-label">{{Categories|分类浏览}}</div>
         <button class="mobile-categories" aria-controls="categories" aria-expanded="false">
-          <svg class="icon" aria-hidden="true"><use href="#layers"/></svg>
           <span>{{All plugins|全部插件}}</span><small>$total</small><svg class="icon" aria-hidden="true"><use href="#down"/></svg>
         </button>
         <nav id="categories" aria-label="{{Categories|分类}}">
           <button data-category="" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#grid"/></svg><span>{{All plugins|全部插件}}</span><small>$total</small></button>
-          $categories
-          <hr>
-          <button data-category="featured" id="spotlight-window"><svg class="icon" aria-hidden="true"><use href="#star"/></svg><span>{{Featured|精选工作台}}</span><small>$featured</small></button>
+          <button data-category="featured" id="spotlight-window"><svg class="icon" aria-hidden="true"><use href="#star"/></svg><span>{{Featured|精选插件}}</span><small>$featured</small></button>
           <button data-category="saved"><svg class="icon" aria-hidden="true"><use href="#bookmark"/></svg><span>{{Saved|我的收藏}}</span><small>0</small></button>
+          <div class="side-label">{{Categories|分类浏览}}</div>
+          $categories
         </nav>
       </aside>
+      <div class="heading-row">
+        <h2 aria-live="polite"><span id="heading">{{All plugins|全部插件}}</span> <small id="count">$total</small></h2>
+        <button class="reset" hidden>{{Clear filters|清空筛选}}</button>
+      </div>
+      <div class="filters enhanced">
+        <label>
+          <svg class="icon" aria-hidden="true"><use href="#store"/></svg>
+          <select id="source" aria-label="{{Plugin source|插件来源}}">
+            <option value="">{{All sources|全部来源}}</option>
+            <option value="community">{{Community|社区插件}}</option>
+            <option value="marketplace">{{Marketplace|应用市场}}</option>
+          </select>
+          <svg class="icon" aria-hidden="true"><use href="#down"/></svg>
+        </label>
+        <label>
+          <svg class="icon" aria-hidden="true"><use href="#layers"/></svg>
+          <select id="type" aria-label="{{Plugin type|插件类型}}"><option value="">{{All types|全部类型}}</option>$types</select>
+          <svg class="icon" aria-hidden="true"><use href="#down"/></svg>
+        </label>
+        <label>
+          <svg class="icon" aria-hidden="true"><use href="#shield"/></svg>
+          <select id="tier" aria-label="{{Trust level|权限等级}}"><option value="">{{Trust level|全部权限}}</option>$tiers</select>
+          <svg class="icon" aria-hidden="true"><use href="#down"/></svg>
+        </label>
+      </div>
+      <div class="views enhanced">
+        <button data-view="grid" aria-label="{{Grid view|网格视图}}" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#grid"/></svg></button>
+        <button data-view="list" aria-label="{{List view|列表视图}}" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#list"/></svg></button>
+      </div>
       <section class="results" aria-labelledby="heading">
-        <div class="toolbar">
-          <h2 aria-live="polite"><span id="heading">{{All plugins|全部插件}}</span> <small id="count">$total</small></h2>
-          <button class="reset" hidden>{{Clear filters|清空筛选}}</button>
-          <div class="filters enhanced">
-            <label>
-              <svg class="icon" aria-hidden="true"><use href="#layers"/></svg>
-              <select id="type" aria-label="{{Plugin type|插件类型}}"><option value="">{{All types|全部类型}}</option>$types</select>
-              <svg class="icon" aria-hidden="true"><use href="#down"/></svg>
-            </label>
-            <label>
-              <svg class="icon" aria-hidden="true"><use href="#shield"/></svg>
-              <select id="tier" aria-label="{{Trust level|权限等级}}"><option value="">{{All trust levels|全部权限}}</option>$tiers</select>
-              <svg class="icon" aria-hidden="true"><use href="#down"/></svg>
-            </label>
-            <div class="views">
-              <button data-view="grid" aria-label="{{Grid view|网格视图}}" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#grid"/></svg></button>
-              <button data-view="list" aria-label="{{List view|列表视图}}" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#list"/></svg></button>
-            </div>
-          </div>
-        </div>
+        <nav id="groups" aria-label="{{Subcategories|子分类}}" hidden>
+          <button data-group="">{{All|全部}} <small></small></button>
+          $groups
+        </nav>
         <div class="cards">$cards</div>
         <div id="empty" hidden>
           <h3>{{No matching plugins|没有匹配的插件}}</h3>

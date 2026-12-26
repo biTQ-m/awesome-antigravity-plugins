@@ -28,6 +28,7 @@ REQUIRED_FILES = [
     ".gitignore",
     "assets/banner.svg",
     "scripts/build_site.py",
+    "scripts/legacy_links.json",
     "site/index.html",
     "site/directory.css",
     "site/directory.js",
@@ -124,7 +125,12 @@ def parse_readme(path: Path, errors: list[str]) -> dict:
             if "<" not in u and ">" not in u and "..." not in u:
                 all_http_urls.add(u)
 
-        if BULLET_CANDIDATE_RE.match(line):
+        is_bullet = BULLET_CANDIDATE_RE.match(line)
+        is_table_entry = TABLE_CANDIDATE_RE.match(line)
+        if (is_bullet or is_table_entry) and (current_section is None or current_section["level"] != "###"):
+            errors.append(f"[{name}:{lineno}] Place each plugin under a ### subcategory.")
+
+        if is_bullet:
             bm = BULLET_RE.match(line)
             if not bm:
                 errors.append(
@@ -141,6 +147,8 @@ def parse_readme(path: Path, errors: list[str]) -> dict:
                 canonical = (repo_override or primary_url).lower()
                 bullets.append((lineno, title, canonical, sec_icon))
                 if current_section is not None:
+                    if current_section["cids"]:
+                        errors.append(f"[{name}:{lineno}] Place community bullets before the Marketplace table.")
                     current_section["bullets"].append((canonical, sec_icon))
 
                 if len(desc) > max_desc_len:
@@ -166,7 +174,7 @@ def parse_readme(path: Path, errors: list[str]) -> dict:
                 has_disambig = bool(DISAMBIG_SUFFIX_RE.search(title))
                 name_records.append((lineno, title, normalize_base_name(title), has_disambig))
 
-        elif TABLE_CANDIDATE_RE.match(line) and not line.startswith("| Plugin") and not line.startswith("| 插件"):
+        elif is_table_entry:
             tm = TABLE_ROW_RE.match(line)
             if not tm:
                 errors.append(
