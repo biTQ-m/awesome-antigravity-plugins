@@ -219,6 +219,7 @@
 - 🟢 **[TokenOps](https://github.com/theagentplane/tokenops/tree/main/integrations/antigravity)**（[源码仓库](https://github.com/theagentplane/tokenops)） — 本地诊断插件：读取 agy、App 与 IDE 的会话记录，按 token 消耗列出排名靠前的提示、原因与改进方法，无需调用模型；可选省流 Hooks 在缓存过期后的首条消息前提醒，并支持花费上限。`Cross-Platform · Hooks + Skills`
 - 🟢 **[memhole](https://github.com/nanafy/memhole)** — 本地 SQLite 跨 Agent 记忆插件（`Apache-2.0`），以 EmbeddingGemma + FTS5 检索 Antigravity、Claude Code、Codex 等原始对话（LongMemEval-S 97.4%），零 API Key，含 `mem ✓` 状态栏。`MCP + Hooks + Skills + Statusline`
 - 🟡 **[Found Issues](https://github.com/AltDoug/found-issues)** — 把 Agent 发现但未处理的 Bug 记入仓库中的一份 Markdown 清单，并在后续 `agy` 会话中提醒；清单与 Claude Code、Codex 共用，后两者可据此修复。含预编译 Rust CLI（`MIT`）。`Cross-Platform · Hook + Skills + CLI`
+- 🟢 **[CC Safety Net](https://github.com/kenryu42/cc-safety-net)** — 面向 `agy` 的 `PreToolUse` Hook 插件：解析 `run_command` 与 `manage_task` 输入，在执行前拦截破坏性 Git 与文件系统命令及密钥文件读取；本地判定、本地审计日志，无遥测。`Cross-Platform · Hooks + Skill`
 
 ### 规范驱动工程流、Swarm 编排与深度研究
 
