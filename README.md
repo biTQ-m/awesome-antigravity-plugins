@@ -299,6 +299,7 @@ Check the icon beside each entry before installing. Plugins can run shell comman
 - 🔵 **[ImagineArt](https://github.com/imagine-art/skills)** — MIT Antigravity plugin with 7 skills connecting the hosted ImagineArt MCP over OAuth to make app icons, hero images, game sprites, store screenshots, video loops, voiceovers and sound effects; each skill quotes credits and waits for approval before generating. `MCP + Skills`
 - 🔵 **[playsector](https://github.com/natanr123/playsector)** — MIT plugin and `SKILL.md` for named Playwright sessions that stay signed in: one isolated Chrome profile per account, several accounts at once over loopback CDP, sign-ins done by the person in a window without a debugging port, and storage-state export. `Cross-Platform · Skill + CLI`
 - 🔵 **[ParCAD](https://github.com/ierehon1905/parcad/tree/main/packaging/antigravity-plugin)** ([Repo](https://github.com/ierehon1905/parcad)) — `AGPL-3.0` plugin connecting ParCAD's hosted OAuth MCP and a skill: the agent writes a part as a short script, an exact CAD kernel builds and measures it, and the part opens in 3D in the chat. Exports 3MF, STEP and STL. Free, with limits. `MCP App + MCP + Skill`
+- 🔵 **[Magic Hour](https://magichour.ai/mcp)** ([Repo](https://github.com/magichourhq/skills)) — MIT plugin with 23 skills to make and edit videos, images and audio: image to video, face swap, lip sync, dubbing and Remotion scenes. Connect Magic Hour's hosted MCP or CLI separately to generate; jobs use Magic Hour credits. `Skills`
 
 ---
 
