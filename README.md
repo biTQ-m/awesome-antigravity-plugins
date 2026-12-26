@@ -510,6 +510,7 @@ Check the icon beside each entry before installing. Plugins can run shell comman
 - 🟢 **[Clyde Antigravity Themes](https://clydetools.com/antigravity-themes/?ref=awesome-agy)** ([Repo](https://github.com/sands321/clyde-antigravity-themes)) — Eleven 100% free MIT native WCAG AA themes across 8 worlds (Warm Paper, Kyoto Rain, Abyssal Biolume, Winter Snowfall, Floating Greenhouse, Matcha Ink, Sunken Ember, Rose Parchment) with 33 pure-CSS animated SVG layers and 11 CLI schemes. `Theme Plugin · MIT`
 - 🟢 **[AGY Shachi Noir Themes](https://github.com/Blacstar7/agy-shachi-noir-themes)** — Ten native WCAG AA themes (9 Dark + 1 Light) inspired by dark wuxia, sumi-e ink wash, blade foundries, and snowy manors, with 1600×900 animated WebP Home wallpapers, side-flank Chat backdrops, and feathered chatColumn SVGs. `Theme Plugin · MIT`
 - 🟢 **[Gemini Starlight](https://github.com/Wings-030/Antigravity-Gemini-Theme)** — Paired Dark & Light WCAG AA starry watercolor themes (`CC-BY-NC-SA-4.0`) with a zero-injection 60fps Tauri HD chibi Gemini Catgirl & vector star-spirit overlay (Windows), AI Lifecycle Hooks, bilingual Control Center, and cross-platform Pure-Static Lite SVG mode. `Theme + Sidecar + Hooks`
+- 🔵 **[AGY Lucid Studio](https://github.com/ME262SSER/agy-lucid-studio)** — Zero-patch runtime CDP theme and sidecar plugin for Antigravity 2.x Desktop with local HTTP 206 video/image wallpapers, SVG Liquid Glass refraction, context/speed/quota dock, and 4-view Token & cost monitor. `Theme + Sidecar + Monitor`
 
 ### Language Packs & RTL Layout
 
