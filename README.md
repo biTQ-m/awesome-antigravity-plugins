@@ -364,6 +364,7 @@ Check the icon beside each entry before installing. Plugins can run shell comman
 - 🔵 **[Synter (`synter`)](https://github.com/Synter-Media-AI/antigravity-plugin)** — MIT plugin with 170 paid-media skills and OAuth 2.1 Streamable HTTP MCP (`https://mcp.synterai.com`) across 30+ ad platforms, GA4, Search Console, PostHog, Mixpanel, and CRMs with paused-by-default approval gates. `Remote MCP + Skills + Rules`
 - 🔵 **[Synter Marketing Analytics (`synter-analytics`)](https://github.com/Synter-Media-AI/synter-analytics-antigravity-plugin)** — Strictly read-only MIT plugin (`tools:read`) with 14 skills and OAuth 2.1 MCP (`https://mcp.synterai.com/mcp/directory`) for cross-channel ROAS, pixel/CAPI audits, wasted spend, GA4, CRMs, and AI visibility. `Remote MCP + Skills + Rules`
 - 🔵 **[Bump.fm Artist Audio & Rig Tools](https://github.com/BumpIntoPresent/bump-tools-mcp)** — MIT plugin, 8 modular `SKILL.md` packs, and Streamable HTTP MCP (`https://tools.bump.fm/api/mcp`, 36 tools) for non-AI mastering, LUFS, cover art, stem prep, royalty CSV audits, mix QC, DJ/stage rig, tuner, and MIDI; requires a free Bump.fm account. `Remote MCP + Skills`
+- 🔵 **[Tenderline.uk](https://tenderline.uk/ai-assistant)** ([Repo](https://github.com/vividanalyticsuk/tenderline-ai-integrations)) — Read-only hosted MCP (`https://mcp.tenderline.uk/mcp`, OAuth 2.1) and four MIT skills for UK procurement. Search Find a Tender and Contracts Finder, inspect buyers and suppliers, look up CPV codes and compare competition by lot. `Remote MCP + Skills`
 
 ---
 

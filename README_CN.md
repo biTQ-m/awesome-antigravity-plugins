@@ -364,6 +364,7 @@
 - 🔵 **[Synter（`synter`）](https://github.com/Synter-Media-AI/antigravity-plugin)** — MIT 插件，含 170 项付费媒体技能与 OAuth 2.1 远程 MCP（`https://mcp.synterai.com`），覆盖 30+ 广告平台、GA4、PostHog、Mixpanel 与 CRM，投放变更默认暂停并需审批。`远程 MCP + Skills + Rules`
 - 🔵 **[Synter Marketing Analytics（`synter-analytics`）](https://github.com/Synter-Media-AI/synter-analytics-antigravity-plugin)** — 严格只读 MIT 插件（`tools:read`），含 14 项技能与远程 MCP（`https://mcp.synterai.com/mcp/directory`），支持跨渠道 ROAS、像素与 CAPI 审计、浪费花费排查与 AI 可见度分析。`远程 MCP + Skills + Rules`
 - 🔵 **[Bump.fm Artist Audio & Rig Tools](https://github.com/BumpIntoPresent/bump-tools-mcp)** — MIT 插件、8 个模块化 `SKILL.md` 与 Streamable HTTP MCP（`https://tools.bump.fm/api/mcp`，36 工具），覆盖非 AI 母带、LUFS、封面、分轨、版税 CSV 审计、混音质检、DJ/舞台与吉他硬件工具，需免费 Bump.fm 账号。`远程 MCP + Skills`
+- 🔵 **[Tenderline.uk](https://tenderline.uk/ai-assistant)**（[源码仓库](https://github.com/vividanalyticsuk/tenderline-ai-integrations)） — 提供英国公共采购只读远程 MCP（`https://mcp.tenderline.uk/mcp`，OAuth 2.1）及 4 项 MIT 技能，可搜索 Find a Tender 和 Contracts Finder 公告、查询采购方与供应商资料及 CPV 编码、比较各标段竞争情况。`远程 MCP + Skills`
 
 ---
 
