@@ -298,6 +298,7 @@
 - 🔵 **[StarVeil AI Comic Studio](https://github.com/gdfsdjj145/starveil-comic-skill)** — MIT 开源的 6 项漫画与条漫 `SKILL.md` 技能、零依赖 `starveil` CLI 及托管 Streamable HTTP MCP（`https://starveilai.com/api/mcp`），支持角色锁脸多页连载、局部框选改字、6 语嵌字翻译与 5 秒有声动画分镜（首漫免费）。`MCP + 6 Skills + CLI`
 - 🔵 **[ImagineArt](https://github.com/imagine-art/skills)** — MIT 开源 Antigravity 插件，含 7 项技能，通过 OAuth 连接 ImagineArt 托管 MCP，生成应用图标、主视觉图、游戏精灵、商店截图、视频循环、配音与音效；每项技能先报价并等待确认后才生成。`MCP + Skills`
 - 🔵 **[playsector](https://github.com/natanr123/playsector)** — MIT 插件与 `SKILL.md`：为 Playwright 提供长期保持登录的命名会话，每个账号使用独立的 Chrome 配置文件，经本机 CDP 同时操作多个账号；登录由用户在未开放调试端口的窗口中完成，并支持导出 storage state。`跨平台 · Skill + CLI`
+- 🔵 **[ParCAD](https://github.com/ierehon1905/parcad/tree/main/packaging/antigravity-plugin)**（[源码仓库](https://github.com/ierehon1905/parcad)） — `AGPL-3.0` 插件，连接 ParCAD 托管 OAuth MCP 并附带技能：智能体用简短脚本编写零件，精确 CAD 内核负责建模与测量，零件以 3D 形式显示在对话中，可导出 3MF、STEP 与 STL。免费使用，有额度限制。`MCP App + MCP + Skill`
 
 ---
 
