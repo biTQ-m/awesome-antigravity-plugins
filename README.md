@@ -223,6 +223,7 @@ Check the icon beside each entry before installing. Plugins can run shell comman
 - 🟢 **[Scratchpad (`scratchpad-plugin`)](https://github.com/zxj0302/scratchpad-plugin)** — Zero-dependency split side-pane scratchpad and reusable prompt clipboard MCP App with instant local auto-save, live cross-conversation sync with optimistic conflict merge, one-click send/attach, and bilingual Light/Dark UI. `Cross-Platform · MCP App`
 - 🟢 **[Prompt Search (`prompt-search`)](https://github.com/dgj2019314686-cell/antigravity-prompt-search)** — Zero-dependency sidebar MCP App indexing only your explicit prompts (`USER_EXPLICIT`) from local transcripts, with SQLite FTS5 trigram + CJK fallback and semantic search across all projects, one project, or one chat. `Cross-Platform · MCP App + MCP + Skill`
 - 🟢 **[Prompt Optimizer (`prompt-optimizer`)](https://github.com/dgj2019314686-cell/antigravity-prompt-optimizer)** — Zero-dependency sidebar MCP App refining draft prompts via Antigravity's built-in local `ConversationService` or custom OpenAI-compatible/Gemini/Ollama models in Fast (files + draft) and Deep (history recall) modes. `Cross-Platform · MCP App + MCP + Skill`
+- 🟢 **[Next Prompt (`agy-next-prompt`)](https://github.com/Joe220066/agy-next-prompt)** — Codex-style inline ghost-text next-prompt predictor MCP App rendered at the bottom of each turn: press `Tab` to accept prefix-matched completions, `↑`/`↓` to cycle candidates, `Enter` to send, or attach as a Context Pill with zero extra API keys. `Cross-Platform · MCP App + Rules`
 
 ### Long-term memory
 

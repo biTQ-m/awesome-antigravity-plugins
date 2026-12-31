@@ -223,6 +223,7 @@
 - 🟢 **[Scratchpad (`scratchpad-plugin`)](https://github.com/zxj0302/scratchpad-plugin)** — 零外部依赖的右侧栏分屏草稿纸与常用 Prompt 粘贴板 MCP App：支持本地原子自动保存、跨对话实时同步与冲突合并、一键发送或附给对话，并自适应中英文与深浅色主题。`Cross-Platform · MCP App`
 - 🟢 **[Prompt Search (`prompt-search`)](https://github.com/dgj2019314686-cell/antigravity-prompt-search)** — 零依赖侧边栏 MCP App，仅索引本地对话记录中的用户显式提问（`USER_EXPLICIT`），支持关键词优先（SQLite FTS5 三元组 + 中文短词回退）与语义优先检索，可按全局、单项目或单会话过滤。`Cross-Platform · MCP App + MCP + Skill`
 - 🟢 **[Prompt Optimizer (`prompt-optimizer`)](https://github.com/dgj2019314686-cell/antigravity-prompt-optimizer)** — 零依赖侧边栏提示词优化 MCP App：默认免配调用 Antigravity 本地内置模型（亦支持自定义 OpenAI 兼容/Gemini/Ollama 接口），提供快速模式（参考文件+草稿）与深度模式（历史语义召回）。`Cross-Platform · MCP App + MCP + Skill`
+- 🟢 **[Next Prompt (`agy-next-prompt`)](https://github.com/Joe220066/agy-next-prompt)** — 类似 Codex 的行内幽灵字下一句预测 MCP App，固定渲染在每轮回复底部：支持 `Tab` 补全与前缀匹配、`↑`/`↓` 切换候选、`Enter` 发送及附挂 Context Pill，无需额外 API Key。`Cross-Platform · MCP App + Rules`
 
 ### 跨会话记忆
 
