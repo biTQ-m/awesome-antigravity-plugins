@@ -520,6 +520,7 @@
 - 🔵 **[antigravity-browser-use](https://github.com/TanNguyen234/antigravity-browser-use)** — 复用真实 Chrome 登录态的 CDP 封装（63→21 工具），支持四通道路由、`semantic_v2` 快照压缩、标签页边框与 URL 安全拦截。`跨平台 · MCP + Hooks + Skill`
 - 🔵 **[playsector](https://github.com/natanr123/playsector)** — MIT 插件与 `SKILL.md`：为 Playwright 提供长期保持登录的命名会话，每个账号使用独立的 Chrome 配置文件，经本机 CDP 同时操作多个账号；登录由用户在未开放调试端口的窗口中完成，并支持导出 storage state。`跨平台 · Skill + CLI`
 - 🔵 **[browser-sense](https://github.com/Veer376/browser-sense)** — Apache-2.0 技能与 Playwright CLI 封装：智能体休眠等待网页变化（登录、回复、刷新后的新状态），变化后自动唤醒；可在页面内放置自己的按钮，用户也能直接在页面里留言。`跨平台 · Skill + CLI`
+- 🔵 **[SplitSession](https://github.com/Misyuk-T/splitsession)** — 开源 Chrome 扩展与 MCP 服务，在同一 Chrome 配置文件内提供隔离浏览器容器、多账号会话与按容器配置的代理。`跨平台 · Chrome Extension + MCP`
 
 | 插件名称 | Catalog ID | 核心能力 |
 | :--- | :--- | :--- |
@@ -647,6 +648,7 @@
 
 - 🔵 **[Agy Tracker](https://agytracker.com/)** — 免登录多语言（中 / 英 / 日 / 韩）在线追踪站，实时收录 Google Antigravity 与 Gemini 官方工程动态（涵盖 `IDE, CLI & SDK`、模型发布、配额规则与故障修复），并提供全局额度重置日历热力图与历史记录。`Web Tracker`
 - 🟢 **[Awesome Antigravity (`MichaelZelbel`)](https://github.com/MichaelZelbel/awesome-antigravity)** — 英文社区维护的 Antigravity 资源清单，侧重收录独立 Skills 技能、CLI 常见问题排查指南与多智能体工作流经验。`精选列表`
+- 🟢 **[Awesome Antigravity Use Cases](https://github.com/Misyuk-T/awesome-antigravity-usecases)** — 收录日常实战型 Antigravity 工作流案例，附可运行示例、可直接复制的提示词与交互式 HTML 成品（车型尺寸对比、家谱档案整理、离线 Google Takeout 年度回顾、交规题库训练）。`精选列表`
 - 🟢 **[VibeFriends Antigravity Handbook（中文实战手册）](https://vibefriends.com/learn/antigravity)** — 按四阶闯关路径编排的 Google Antigravity 中文手册，附 macOS 本机三端与 `agy` CLI 真机截图、国内登录与地区限制排障及一键复制 Markdown。`中文手册`
 
 ---

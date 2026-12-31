@@ -520,6 +520,7 @@ Check the icon beside each entry before installing. Plugins can run shell comman
 - 🔵 **[antigravity-browser-use](https://github.com/TanNguyen234/antigravity-browser-use)** — Real-Chrome CDP wrapper (63-to-21 tools) using `existing-profile` cookies, auto `semantic_v2` snapshot compaction, 4-lane router, tab-scoped Win32 border, and URL/domain guardrails. `Cross-Platform · MCP + Hooks + Skill`
 - 🔵 **[playsector](https://github.com/natanr123/playsector)** — MIT plugin and `SKILL.md` for named Playwright sessions that stay signed in: one isolated Chrome profile per account, several accounts at once over loopback CDP, sign-ins done by the person in a window without a debugging port, and storage-state export. `Cross-Platform · Skill + CLI`
 - 🔵 **[browser-sense](https://github.com/Veer376/browser-sense)** — Apache-2.0 `SKILL.md` and Playwright CLI wrapper. The agent sleeps until a page changes (a sign-in, a reply, a new status after a reload) and wakes up by itself. It puts its own buttons in the page, and you can write to it there. `Cross-Platform · Skill + CLI`
+- 🔵 **[SplitSession](https://github.com/Misyuk-T/splitsession)** — Open-source Chrome extension and MCP server for isolated browser containers, multi-account sessions, and per-container proxies in one Chrome profile. `Cross-Platform · Chrome Extension + MCP`
 
 | Plugin | Catalog ID | Highlights |
 | :--- | :--- | :--- |
@@ -647,6 +648,7 @@ Check the icon beside each entry before installing. Plugins can run shell comman
 
 - 🔵 **[Agy Tracker](https://agytracker.com/)** — Login-free multilingual (`EN` / `zh` / `JA` / `KO`) web tracker monitoring Google Antigravity & Gemini global quota resets (with an activity heatmap and reset history) alongside categorized official updates across `IDE, CLI & SDK`, model releases, quota tiers, and incidents. `Web Tracker`
 - 🟢 **[Awesome Antigravity (`MichaelZelbel`)](https://github.com/MichaelZelbel/awesome-antigravity)** — Community-curated English reference list covering Antigravity skills, CLI troubleshooting guides, prompt patterns, and multi-agent setups. `Curated List`
+- 🟢 **[Awesome Antigravity Use Cases](https://github.com/Misyuk-T/awesome-antigravity-usecases)** — Real-world everyday Antigravity workflows with runnable samples, copy-paste prompts, and interactive HTML outputs (car size comparator, family tree research, offline Google Takeout wrapped, exam trainer). `Curated List`
 - 🟢 **[VibeFriends Antigravity Handbook](https://vibefriends.com/learn/antigravity)** — Progressive Chinese handbook for Google Antigravity App 2.0, IDE extensions, and `agy` CLI featuring verified local macOS TUI screenshots, login and region troubleshooting, and raw Markdown endpoints for agents. `Chinese Handbook`
 
 ---
