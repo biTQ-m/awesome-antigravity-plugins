@@ -93,6 +93,7 @@
 - 🟢 **[Antigravity Action Launchpad](https://github.com/404kidwiz/antigravity-action-launchpad)** — 零框架内联 MCP App（`ui://`）与规则插件，以单行快捷键命令条（`1`–`3`）、悬停 `Why`/`What` 决策检视器、`ChoicePicker` 选项芯片与两步确认护栏替代重复输入 `"go"`。`Cross-Platform · MCP App + Rules`
 - 🟢 **[Liquid AI Cockpit（`liquid-ai-hud`）](https://github.com/idhdi/liquid-ai-hud)** — 面向 Antigravity 的液态玻璃辅助栏 HUD：gooey 思考脉冲、菲涅尔边缘光、3D 玻璃景深与焦散漂移，一眼读出 AI 状态；接本地 daemon（SSE）、零依赖 Node SDK 与 DSH bridge，并经真实 agent 事件验证。`Aux Pane Sidecar · 零依赖`
 - 🟡 **[Antigravity Studio (`Lasckuer`)](https://github.com/Lasckuer/antigravity-studio)** — 面向 Antigravity 2.x 的 3 文件 ASAR 本地增强套件（支持 `app.asar.bak` 还原），集成原生 7 标签页设置：0-CDP 上下文驾驶舱与 KV 倒计时、7 套主题与动态壁纸、密钥/命令防护、隐私幕布、提示词队列、小地图与代码预览。`Cross-Platform · Desktop UI + Themes`
+- 🔵 **[Chat Annotator](https://github.com/AMortalsOdyssey/antigravity-chat-annotator)** — 为 Antigravity 长对话提供高亮标记、行内评论、跨会话跳转定位、批量引用与桌面置顶卡片（通过本地 CDP 连接，支持关闭自动更新）。`macOS / Windows / Linux · MCP App + Sidecar`
 
 ---
 

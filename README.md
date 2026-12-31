@@ -93,6 +93,7 @@ Check the icon beside each entry before installing. Plugins can run shell comman
 - 🟢 **[Antigravity Action Launchpad](https://github.com/404kidwiz/antigravity-action-launchpad)** — Zero-framework inline MCP App (`ui://`) and rules plugin replacing repetitive `"go"` replies with keyboard command pills (`1`–`3`), a hover `Why`/`What` Decision Inspector, `ChoicePicker` chips, and two-step confirmation guardrails. `Cross-Platform · MCP App + Rules`
 - 🟢 **[Liquid AI Cockpit (`liquid-ai-hud`)](https://github.com/idhdi/liquid-ai-hud)** — Liquid-glass Auxiliary Pane HUD showing AI state at a glance (gooey thinking pulse, Fresnel rim light, 3D glass depth, caustics), backed by a local daemon (SSE), zero-dependency Node SDK and DSH bridge verified on real agent events. `Aux Pane Sidecar · Zero-dependency`
 - 🟡 **[Antigravity Studio (`Lasckuer`)](https://github.com/Lasckuer/antigravity-studio)** — Local 3-file ASAR patch (clean `app.asar.bak` restore) adding 7-tab native Settings for Antigravity 2.x: 0-CDP Context Cockpit & KV timer, 7 themes & wallpapers, Secret/Command Shield, Privacy Curtain, Prompt Queue, Minimap & live code preview. `Cross-Platform · Desktop UI + Themes`
+- 🔵 **[Chat Annotator](https://github.com/AMortalsOdyssey/antigravity-chat-annotator)** — Highlight long Antigravity chats with CSS Custom Highlights, attach inline comments, jump across sessions, quote back, and pin notes above your editor (local CDP; configurable auto-updates). `macOS / Windows / Linux · MCP App + Sidecar`
 
 ---
 
