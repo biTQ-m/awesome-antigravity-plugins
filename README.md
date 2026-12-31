@@ -699,6 +699,7 @@ Check the icon beside each entry before installing. Plugins can run shell comman
 - 🔴 **[PackOpt Remote MCP](https://github.com/bittee/packopt-mcp)** — Zero-auth Streamable HTTP MCP server (`https://packopt.xyz/mcp`, 8 tools, Official Registry `xyz.packopt/packopt`) for 3D bin packing, 2027 UPS/FedEx DIM-weight quotes, pallet Ti-Hi, Zebra ZPL slips, and EU PPWR Art. 24 empty-space audits. `Remote MCP`
 - 🔵 **[GiftAnalyzer](https://github.com/theguysaccount/giftanalyzer-mcp)** — MIT plugin, `SKILL.md`, and Streamable HTTP MCP (`https://giftanalyzer.com/mcp`, 8 tools) analyzing public social profiles to curate real gifts across eBay, Etsy, Amazon, and Open Library (5 free + 3 paid AI tools via Stripe $9+ or Base USDC). `Remote MCP + Skill + x402`
 - 🔵 **[Tenderline.uk](https://tenderline.uk/ai-assistant)** ([Repo](https://github.com/vividanalyticsuk/tenderline-ai-integrations)) — Read-only hosted MCP (`https://mcp.tenderline.uk/mcp`, OAuth 2.1) and four MIT skills for UK tenders. Search Find a Tender and Contracts Finder, check buyer, supplier and CPV data and assess competition by lot. Daily limits are 25 requests on Open and 3,000 on Pro. `Remote MCP + Skills`
+- 🔵 **[WareRushAI](https://warerushai.com)** ([Repo](https://github.com/gastom1987-prog/WareRushAI-Public)) — Official OAuth 2.1 Streamable HTTP MCP server (`https://warerushai.com/mcp`) and `SKILL.md` for European multichannel e-commerce, multi-warehouse inventory audits, automated EU VAT invoicing, and 60+ parcel carrier shipments. `Remote MCP + Skill`
 
 ---
 
