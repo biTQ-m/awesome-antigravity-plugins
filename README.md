@@ -278,6 +278,7 @@ Check the icon beside each entry before installing. Plugins can run shell comman
 - 🟢 **[Ignis Swarm](https://github.com/magalz/ignis-swarm)** — Zero-dependency MIT workflow plugin for `/swarm`: a panel with board, members and replayable graph, optional workers on your Claude Code plan or API key, test-first tasks, and a final reviewer that sees only the diff. `MCP App + Skills + Hooks`
 - 🟢 **[gemini-mpm](https://github.com/asabadyr/gemini-mpm)** — MIT multi-agent workflow plugin with native PreToolUse/Stop safety hooks, 4 read-only critics, dynamic 3-slot model routing (`mpm-models.py`), 14 slash skills, and a zero-dependency Aux Pane subagent/ETA sidecar. `Hooks + Subagents + Aux Pane Sidecar + Skills`
 - 🔵 **[ChronoVM Swarm](https://github.com/apenugon/chronovm/tree/main/plugins/chronovm-antigravity)** ([Repo](https://github.com/apenugon/chronovm)) — Apache-2.0 plugin (`plugins/chronovm-antigravity`) connecting the hosted ChronoVM Streamable HTTP MCP server (4 zero-signup read-only tools + optional API key for commercial Linux 6.12 KVM microVMs) with ~2 ms Merkle forks, 3-way swarm merge, Wasm isolates, and `$0/hr` HITL freeze. `MCP + Skill`
+- 🟢 **[loadcap](https://github.com/Ibrahem-al/loadcap)** — Queues heavy builds and tests across parallel agents on one computer until their estimated CPU and memory fit. A PreToolUse hook rewrites the commands and needs the loadcap CLI. In the default `agy` sandbox, allow one folder first. Apache-2.0. `macOS / Linux · Hook + CLI`
 
 ### Agent chat
 
