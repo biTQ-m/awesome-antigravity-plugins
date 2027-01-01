@@ -438,6 +438,7 @@ Check the icon beside each entry before installing. Plugins can run shell comman
 - 🔴 **[Webin Studio Intelligence MCP Server](https://github.com/webinstudio-plugins/webin-mcpize-intel-server)** — MIT-licensed 19-tool Streamable HTTP MCP server for prompt-injection/Unicode firewall, OSV/DNS/SSRF audits, DeFi risk, and web extraction; dual-rail MCPize (Free 50/mo, $9/mo Pro) and Base USDC x402. `Remote MCP + x402`
 - 🟢 **[Sophon MCP (`sophon-pdf-audit`)](https://github.com/Sophon-LLC/sophon-mcp)** — Zero-dependency `MIT` plugin (`plugin.json`), `SKILL.md` (`pdf-redaction-audit`), and read-only local `stdio`/HTTP MCP (`v1.0.7` Official MCP Registry) auditing PDFs offline for fake redactions, DocInfo/XMP metadata & `%%EOF` leaks with SARIF 2.1.0 output. `Local MCP + Skill`
 - 🟢 **[CC Safety Net](https://github.com/kenryu42/cc-safety-net)** — `PreToolUse` hook plugin for `agy` that parses `run_command` and `manage_task` input and blocks destructive git and filesystem commands and secret-file reads, with local decisions, a local audit log and no telemetry. `Cross-Platform · Hooks + Skill`
+- 🟢 **[SkillKit (`antigravity-skillkit`)](https://github.com/rudra496/antigravity-skillkit)** — Zero-network `MIT` Rust CLI (`agyskill`), `plugin.json` bundle, fail-safe `PreToolUse` hook, and 18 skills: SARIF 2.1.0 audits, Trojan-Source Unicode stripping, SHA-256 lockfiles, upgrade diffs, and token budgeting. `Plugin + Hooks + Rules + Skills + CLI`
 
 | Plugin | Catalog ID | Highlights |
 | :--- | :--- | :--- |

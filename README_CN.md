@@ -438,6 +438,7 @@
 - 🔴 **[Webin Studio Intelligence MCP Server](https://github.com/webinstudio-plugins/webin-mcpize-intel-server)** — MIT 开源 19 工具 Streamable HTTP MCP 服务端，涵盖提示注入与 Unicode 防火墙、OSV/DNS/SSRF 安全审计、DeFi 风险及网页提取，支持 MCPize（免费 50 次/月、$9/月 Pro）与 Base USDC x402 双轨结算。`Remote MCP + x402`
 - 🟢 **[Sophon MCP（`sophon-pdf-audit`）](https://github.com/Sophon-LLC/sophon-mcp)** — 零依赖 `MIT` 插件、`SKILL.md` 与本地只读 MCP（官方注册 `v1.0.7`），零上传离线审计 PDF 伪涂黑漏字、DocInfo/XMP 元数据与 `%%EOF` 增量历史，支持 SARIF 2.1.0 输出。`本地 MCP + Skill`
 - 🟢 **[CC Safety Net](https://github.com/kenryu42/cc-safety-net)** — 面向 `agy` 的 `PreToolUse` Hook 插件：解析 `run_command` 与 `manage_task` 输入，在执行前拦截破坏性 Git 与文件系统命令及密钥文件读取；本地判定、本地审计日志，无遥测。`Cross-Platform · Hooks + Skill`
+- 🟢 **[SkillKit (`antigravity-skillkit`)](https://github.com/rudra496/antigravity-skillkit)** — 零联网 `MIT` Rust 工具（`agyskill`）、`plugin.json` 插件、故障安全 `PreToolUse` Hook 与 18 个技能：SARIF 2.1.0 审计、隐藏字符清理、SHA-256 锁文件、升级差异与 Token 预算。`Plugin + Hooks + Rules + Skills + CLI`
 
 | 插件名称 | Catalog ID | 核心能力 |
 | :--- | :--- | :--- |
