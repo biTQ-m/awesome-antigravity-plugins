@@ -262,6 +262,7 @@ Check the icon beside each entry before installing. Plugins can run shell comman
 - 🟢 **[CCL Skills](https://github.com/ccoalm/ccl-skills)** — Apache-2.0 plugin with 33 skills for planning, debugging, testing and review, plus hooks that keep edits in a Git worktree and hold merges until you approve. Reviews may send your change to another installed AI CLI. `Skills + Hooks`
 - 🟢 **[antigravity-workflows](https://github.com/shinpr/antigravity-workflows)** — Antigravity CLI plugin with 18 recipes for software development. Separate agents implement and review changes. The main agent decides which findings need a fix and which would just add unnecessary code. `Subagents + Skills`
 - 🟢 **[Primitive First Worker](https://github.com/primitivesystemsdev/examples/releases/tag/antigravity-v1.0.0)** ([Repo](https://github.com/primitivesystemsdev/examples)) — Try a Node.js background job from `first-worker-trial-1.0.0.zip` or `examples/antigravity/` in a clone. Save a sample invoice in a local SQLite queue, close the terminal, then use `/try-first-worker` to check the original folder and finish the report. `macOS / Linux · Skill`
+- 🟢 **[analyst.ai](https://analyst.ai/agents/antigravity/)** ([Repo](https://github.com/AnalystAIlab/analyst-ai-mcp)) — Live user-perspective QA for web apps, Android `.apk` builds, and localhost dev servers via remote MCP and local stdio bridge, returning ranked screenshot briefs and fix re-checks. `Cross-Platform · Plugin + MCP + Skill`
 
 ### Task orchestration
 
