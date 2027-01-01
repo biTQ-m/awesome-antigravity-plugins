@@ -175,6 +175,7 @@
 - 🟢 **[Context Lens](https://github.com/Bileneret/context-lens)** — 本地只读 MCP App（`ui://`）上下文与缓存监控器：默认零提示词开销（`visibility: ["app"]`），提供压缩预算与原生窗口双上限、`node:sqlite` Token 构成拆分、三端视图及一键交接摘要。`MCP App`
 - 🟢 **[Antigravity Context Card](https://github.com/Shawn1565/antigravity-context-card)** — 零侵入 MCP App 侧边栏、纯标准库 CLI `statusLine` 与本地个人风格建议回复插件（支持桌面端一键 `Send` 或 `tmux` `Alt+y`），同步追踪 512K 压缩余量、三类 Token 拆分与缓存命中率。`MCP App + Hooks + CLI statusLine`
 - 🟢 **[Context Dock](https://github.com/gjellerup1857/antigravity-context-dock)** — 零依赖本地对话健康监控 MCP App，直读 `transcript.jsonl` 计算五维健康分，提供自定义色盘轮次热力条、0-Token 提醒 Hook、膨胀元凶定位与一键 `target:new` 智能交接（`/handoff`）。`Cross-Platform · MCP App + Skills + Hooks`
+- 🟢 **[Context Hygiene (`context-hygiene`)](https://github.com/threadshare/antigravity-context-hygiene)** — 新对话启动上下文雷达与一键瘦身 MCP App（`CGO_ENABLED=0` 纯 Go、0.00 ms 对话延迟）：白盒透视发给 AI 的系统提示词与来源，支持同系列技能一键合包、按项目 `.agents/skills.json` 限定、闲置扩展自动休眠与一键无损撤回。`Cross-Platform · MCP App + Hooks + Skill`
 - 🟢 **[Antigravity Context Window Monitor](https://github.com/AGI-is-going-to-arrive/Antigravity-Context-Window-Monitor)** — 实时监测会话上下文构成比例、双水位线预警（`Compaction` 与 `200k` 档位）以及主从角色路由计价归因。`Telemetry`
 - 🟢 **[AGY Context (`ahmetdotsh`)](https://github.com/ahmetdotsh/agy-context)** — 原生 Sidecar 插件，用于查看实时上下文窗口构成、Prompt 缓存效率与单轮 Token 明细。`Aux Pane Sidecar`
 - 🟢 **[Antigravity Desktop Context](https://github.com/dimitr-io/antigravity-desktop-context)** — 面向 Antigravity 2.0 桌面端的实时 `/context` 侧边栏透视面板。`Aux Pane Sidecar`
