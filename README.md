@@ -180,6 +180,7 @@ Check the icon beside each entry before installing. Plugins can run shell comman
 - 🟢 **[Antigravity Desktop Context](https://github.com/dimitr-io/antigravity-desktop-context)** — Live `/context` side panel inspector for the Antigravity 2.0 desktop app. `Aux Pane Sidecar`
 - 🟢 **[Antigravity Context Intelligence](https://github.com/souhhcong/antigravity-context-intelligence)** — Local context window monitor with a 10-category token breakdown, cache hit rate and miss causes, learned compaction thresholds, session cost and quota, a 4-tab `agy` TUI, and opt-in guardrail hooks, using 0 extra LLM tokens. `Aux Pane Sidecar + CLI statusLine + IDE Extension`
 - 🟢 **[Hakiprism](https://github.com/ffainy/Hakiprism)** — Zero-CDP context prism and diagnostics plugin with token and cache breakdowns, prompt anatomy audit, timelines, file and command activity, multi-agent fleet views, inline `/prism` MCP App, and CLI statusLine. `Sidecar + MCP App + Skill + CLI statusLine`
+- 🟢 **[Model Watchdog](https://github.com/threadshare/antigravity-model-watchdog)** — Native Go MCP App quality radar and opt-in Smart Guard monitoring subagent model downgrades, >64K expired-cache chats (`/compact`), zero-thinking replies, unread file edits, and downsized backend model swaps, with 30-day local backtesting. `Cross-Platform · MCP App + Hooks + Skill`
 
 ### Token costs & cache
 

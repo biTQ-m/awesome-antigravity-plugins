@@ -180,6 +180,7 @@
 - 🟢 **[Antigravity Desktop Context](https://github.com/dimitr-io/antigravity-desktop-context)** — 面向 Antigravity 2.0 桌面端的实时 `/context` 侧边栏透视面板。`Aux Pane Sidecar`
 - 🟢 **[Antigravity Context Intelligence](https://github.com/souhhcong/antigravity-context-intelligence)** — 本地上下文窗口监控：10 类 Token 拆分、缓存命中率与未命中原因、自学习压缩阈值、会话成本与配额、4 标签页 `agy` TUI，以及可选护栏 Hooks，默认遥测零额外 LLM Token。`Aux Pane Sidecar + CLI statusLine + IDE Extension`
 - 🟢 **[Hakiprism](https://github.com/ffainy/Hakiprism)** — 零 CDP 上下文棱镜与诊断插件：提供 Token 与缓存拆解、提示词预算审计、时间线、文件与命令活动、多代理舰队视图、内联 `/prism` MCP App 与 CLI 状态栏。`Sidecar + MCP App + Skill + CLI statusLine`
+- 🟢 **[Model Watchdog](https://github.com/threadshare/antigravity-model-watchdog)** — 纯 Go 实时防降智雷达 MCP App 与按需主动守护插件：监测分身助手掉小模型、超长搁置老对话（一键 `/compact` 瘦身）、零思考直出、未读大文件盲改与后台减配模型偏移，支持 30 天本地历史回测。`Cross-Platform · MCP App + Hooks + Skill`
 
 ### Token 成本与缓存
 
