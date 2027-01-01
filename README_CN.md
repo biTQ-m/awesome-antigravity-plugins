@@ -262,6 +262,7 @@
 - 🟢 **[CCL Skills](https://github.com/ccoalm/ccl-skills)** — Apache-2.0 插件：33 个技能，覆盖规划、排错、测试与评审；钩子要求改动在 Git worktree 中进行，合并前须经用户同意。评审可能把改动发给本机已装的其他 AI CLI。`Skills + Hooks`
 - 🟢 **[antigravity-workflows](https://github.com/shinpr/antigravity-workflows)** — 包含 18 个软件开发工作流的 Antigravity CLI 插件。不同的代理分别负责实现和代码审查，主代理判断哪些问题需要修复，哪些建议只会增加不必要的代码。 `Subagents + Skills`
 - 🟢 **[Primitive First Worker](https://github.com/primitivesystemsdev/examples/releases/tag/antigravity-v1.0.0)** （[源码仓库](https://github.com/primitivesystemsdev/examples)） — 用 `first-worker-trial-1.0.0.zip` 或克隆仓库中的 `examples/antigravity/` 试跑 Node.js 后台任务。把示例发票存入本地 SQLite 队列，关闭终端，再用 `/try-first-worker` 核对原工作目录并生成报表。 `macOS / Linux · Skill`
+- 🟢 **[analyst.ai](https://analyst.ai/agents/antigravity/)** （[源码仓库](https://github.com/AnalystAIlab/analyst-ai-mcp)） — 通过远程 MCP 与本地桥接对 Web 应用、Android `.apk` 和本地服务做真实用户视角 QA 测试，返回带截图的分级修复清单并自动复测。 `Cross-Platform · Plugin + MCP + Skill`
 
 ### 多智能体编排
 
