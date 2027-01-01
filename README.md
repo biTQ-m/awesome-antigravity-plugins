@@ -345,6 +345,7 @@ Check the icon beside each entry before installing. Plugins can run shell comman
 - 🔵 **[DSH AGY Link](https://github.com/amlyczz/dsh-agy-link)** — Integrates Google Antigravity (`agy` CLI & `agy acp`) models into DeepSeek Harness with multi-account quota pooling, streaming thought/tool activity, and in-chat image generation. `DeepSeek Harness ↔ agy`
 - 🟢 **[Antigravity Tavern Plugin](https://github.com/Stalker457/antigravity-tavern-plugin)** — Apache-2.0 bridge connecting official `agy acp --stdio` to unmodified SillyTavern via Aux Pane, headless CLI, or Docker/NAS, with loopback-locked `/v1/*`, two-layer tool blocking, and prompt layers (UI currently in Chinese). `Cross-Platform · Sidecar + ACP + Hooks`
 - 🟢 **[Agy Code (`boymep.agy-code`)](https://github.com/boymep/agy-code)** — Zero-dependency `MIT` VS Code extension driving unmodified `agy acp --stdio` with multi-tab chat, session sidebar, native diffs, 5h/7d quota monitors, and built-in `/models`, `/mcp`, `/permissions`, `/usage`, and `/remote` panels. `Cross-Platform · VS Code Extension + ACP`
+- 🔵 **[iShine B2B Catalog](https://github.com/WHONOTDESIGNIT/ishine-b2b-mcp)** — Antigravity plugin bundle for the iShine B2B MCP server (home-use IPL hair-removal and LED light-therapy devices): 10 keyless read-only catalogue tools, 2 keyless tools that forward buyer contact details to the vendor with explicit consent, and 2 tools that need a vendor-issued key. `MCP + Skill`
 
 ---
 

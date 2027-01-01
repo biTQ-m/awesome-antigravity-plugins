@@ -345,6 +345,7 @@
 - 🔵 **[DSH AGY Link](https://github.com/amlyczz/dsh-agy-link)** — 将 Google Antigravity（`agy` CLI 与 `agy acp`）接入 DeepSeek Harness，支持按模型族多账号配额池化、流式思考/工具动态展示与对话内生图。`DeepSeek Harness ↔ agy`
 - 🟢 **[Antigravity Tavern Plugin（酒馆桥接插件）](https://github.com/Stalker457/antigravity-tavern-plugin)** — Apache-2.0 合规桥接插件，通过官方 `agy acp --stdio` 无魔改接入原版 SillyTavern，支持 Aux Pane、无头 CLI 与 Docker/NAS 部署，内置回环鉴权、双层禁工具与三层提示词编排。`跨平台 · Sidecar + ACP + Hooks`
 - 🟢 **[Agy Code (`boymep.agy-code`)](https://github.com/boymep/agy-code)** — 零依赖 `MIT` 开源 VS Code 扩展，直连官方无魔改 `agy acp --stdio`，提供多标签页对话、会话侧栏、原生 Diff、5h/7d 配额监控及内置 `/models`、`/mcp`、`/permissions`、`/usage`、`/remote` 面板。`跨平台 · VS Code 扩展 + ACP`
+- 🔵 **[iShine B2B 目录](https://github.com/WHONOTDESIGNIT/ishine-b2b-mcp)** — 面向家用 IPL 脱毛与 LED 光疗设备的 Antigravity 插件包：10 个免 key 只读目录工具、2 个需买家明确同意才转发资料的提交工具、2 个需厂商签发 key 的工具。`MCP + Skill`
 
 ---
 
