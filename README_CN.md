@@ -295,6 +295,7 @@
 - 🔵 **[Mission Control for Antigravity](https://github.com/todd866/antigravity-mission-control)** — 图形化 Antigravity 多会话控制中心（MCP App）：支持单轮 AI 摘要简报、跨 Mac 会话协同（`agy-status` / `agy-relay`）与 Flash / Carbon / Neon 自适应 AI Commander。`MCP App + CLI`
 - 🟡 **[Found Issues](https://github.com/AltDoug/found-issues)** — 把 Agent 发现但未处理的 Bug 记入仓库中的一份 Markdown 清单，并在后续 `agy` 会话中提醒；可按需由一个子 Agent 修复、另一个复查，并创建 Pull Request。含预编译 Rust CLI（`MIT`）。`Cross-Platform · Hook + Skills + CLI`
 - 🟢 **[agy-anti-drift](https://github.com/UnknownObject777/agy-anti-drift)** — 零依赖 Python 3.10+（MIT）反静默与防漂移看门狗插件，为 `agy` CLI 提供三级钩子死循环熔断、PreInvocation 反证自检提醒、EOF 断流重试状态栏、25 行反漂移规则与离线回放 A/B 基准。`Hooks + Rules + CLI statusLine + Skill`
+- 🟢 **[Model Routing Guard (`model-routing-guard`)](https://github.com/threadshare/antigravity-model-routing-guard)** — 零依赖 MIT 原生 Go 插件（~2.45 ms 冷启动、零子进程），防止 `"pro"` 别名静默将对话、子智能体、Swarm 与工作流路由至 Helium，内置纯 Go SQLite + `protowire` 每小时实时探测与上游修复后自动解除机制。`Cross-Platform · Hooks + Rules + CLI`
 
 ---
 
