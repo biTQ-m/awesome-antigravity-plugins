@@ -432,6 +432,7 @@
 ### 代码与数据安全
 
 - 🟢 **[agy-guard](https://github.com/q18270781127-ai/agy-guard)** — 纯本地运行的 Antigravity 安全护栏与审计插件（2.0 / IDE / CLI）：通过 `PreToolUse` 拦截高危命令与越界写入，自动保存 SHA-256 写前快照与 `diff`/`restore` 回滚，并提供离线插件安全审计。`MCP + Hooks + Rules + CLI`
+- 🟢 **[Lazyel](https://github.com/ezbitbot-boop/lazyel)** — 本地插件：通过 `PreToolUse` 在执行破坏性命令前拦截或询问（含 MCP 工具运行的命令）；`/lz` 先运行约定的检查再接受完成声明，`/lz-evidence` 重新核算报告中的表格合计。`macOS · Windows · Hooks + Skills`
 - 🟢 **[Env Shield](https://github.com/PrySky-Labs/cloak-env-secrets)** — 零外部依赖（`MIT`）、100% 纯离线密钥泄露扫描器（脱敏输出，绝不把明文密钥带入上下文）、`.env.example` 脱敏模板生成与 `.gitignore`/`.claudeignore`/`.cursorignore`/`.aiexclude` 一键锁定。`Plugin + MCP + Skill + IDE Extension`
 - 🔵 **[AxiVault MCP Toolkit](https://github.com/95xp4qk8y5-code/axivault-mcp-toolkit)** — 零依赖 MIT 插件，包含本地 stdio 与远程 Streamable HTTP MCP 及技能包，支持 EVM 字节码审计、GHSA+EPSS 供应链漏洞筛查、DeFi 免费样本预览（完整查询按次走 x402 Base USDC）与 Token 成本测算。`Plugin + MCP + Skill`
 - 🔵 **[Mario Radar](https://github.com/SimplibotAI/mario-plugin)** — MIT 插件，通过生命周期钩子与技能列出项目依赖的服务和软件包，并在会话启动时提示影响它们的数据泄露与严重漏洞；仅向远程服务发送名称，需免费账号。`Hooks + Skill`
