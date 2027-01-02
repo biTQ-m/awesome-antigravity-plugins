@@ -236,6 +236,7 @@
 - 🔵 **[AntiGravity Features (Toolkit)](https://github.com/WiseYaroslav28/antigravity-features-v2)** — 100% 本地 MIT 跨平台套件：4 层对话记忆（SQLite FTS5、关联图、离线 ONNX）、BYOK `gemini-decision-1` 零输出 Token MCP、12 语言界面（含简繁中文）、Context X-Ray、书签、`/guide` 与 Wrapped 导出。`Desktop UI + MCP + Skills`
 - 🔵 **[RAMen](https://github.com/MatthewLeibel/ramen-mcp)** — 通过远程 MCP 服务器让 Antigravity、Gemini CLI、Claude、ChatGPT 与 Cursor 共用一份带日期的记忆，长对话可保存后在另一应用中继续。插件 `MIT` 开源，托管服务闭源，需免费密钥。`Cross-Platform · MCP + Skill`
 - 🟢 **[Hakimem](https://github.com/ffainy/Hakimem)** — 原生跨工作区记忆插件：双层隔离 SQLite 记忆库、七层记忆分类、首轮快照与关键词命中注入、自动反思提醒及三轮 `/dream` 整理。`MCP + Hooks + Rules + Skills`
+- 🔵 **[Claude-Mem](https://github.com/thedotmack/claude-mem)** — `Apache-2.0` 跨会话记忆插件与 MCP 服务，内置 Antigravity CLI 适配器：本地 SQLite + FTS5 召回（免 API Key），可选 `cmem.ai` OAuth 云同步。`Cross-Platform · MCP + Hooks + Skills + CLI`
 
 ### 加速与上下文压缩
 

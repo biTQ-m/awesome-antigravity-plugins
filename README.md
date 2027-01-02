@@ -236,6 +236,7 @@ Check the icon beside each entry before installing. Plugins can run shell comman
 - 🔵 **[AntiGravity Features (Toolkit)](https://github.com/WiseYaroslav28/antigravity-features-v2)** — 100% local MIT suite (Win/macOS/Linux): 4-layer chat memory (SQLite FTS5, relation graph, offline ONNX), 0-output-token BYOK `gemini-decision-1` MCP, 12-language UI, Context X-Ray, bookmarks, `/guide`, and Wrapped PNG exports. `Desktop UI + MCP + Skills`
 - 🔵 **[RAMen](https://github.com/MatthewLeibel/ramen-mcp)** — Memory shared by Antigravity, Gemini CLI, Claude, ChatGPT and Cursor over a remote MCP server: dated notes, and long chats saved here and continued in another app. `MIT` plugin, closed-source hosted service, free key needed. `Cross-Platform · MCP + Skill`
 - 🟢 **[Hakimem](https://github.com/ffainy/Hakimem)** — Native cross-workspace memory plugin with dual-layer isolated SQLite stores, seven memory levels, startup snapshot and keyword-hit injection, reflection prompts, and three-round `/dream` consolidation. `MCP + Hooks + Rules + Skills`
+- 🔵 **[Claude-Mem](https://github.com/thedotmack/claude-mem)** — Apache-2.0 cross-session memory plugin & MCP server with native Antigravity CLI adapter (`npx claude-mem install --ide antigravity`): local SQLite + FTS5 recall (no API key) plus optional Cloud Sync via OAuth at `cmem.ai`. `Cross-Platform · MCP + Hooks + Skills + CLI`
 
 ### Speed & compression
 
