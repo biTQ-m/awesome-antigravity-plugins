@@ -383,6 +383,7 @@ Check the icon beside each entry before installing. Plugins can run shell comman
 - 🔵 **[BlenderAPI](https://blenderapi.com/mcp)** ([Repo](https://github.com/BlenderAPI/blenderapi-mcp)) — MIT plugin with a remote Streamable HTTP MCP server for Blender Cycles and EEVEE Next rendering, with `SKILL.md` and `.mcp.json` config (API key required). `Remote MCP`
 - 🔵 **[CarsXE](https://github.com/carsxe/carsxe-mcp-server)** — MIT plugin (`mcp_config.json` + 16 skills) connecting CarsXE's hosted Streamable HTTP MCP server (OAuth 2.1 + PKCE) for vehicle data: VIN and license plate decoding, specs, market value, history, safety recalls, images, OBD codes, and VIN OCR. `Remote MCP + 16 Skills`
 - 🟡 **[ChatAPI WeChat](https://github.com/chatapi-site/wechat-mcp/tree/main/plugins/chatapi-wechat)** ([Repo](https://github.com/chatapi-site/wechat-mcp)) — MIT plugin (`plugin.json`, `mcp_config.json`, `SKILL.md`) connecting ChatAPI's unofficial closed-source cloud personal WeChat MCP (OAuth 2.1 + PKCE; QR login hosted on third-party server — account/privacy risk) for chats, HD media, confirmed sends, @mentions, and webhooks. `Remote MCP + Skill`
+- 🟢 **[Jarbird Cost Guard](https://jarbird.com/bill-diff/)** ([Repo](https://github.com/elevenyellow/openrouter-vs-jarbird-live)) — MIT stdio MCP server, CLI, and `SKILL.md` for auditing OpenRouter bills, live Claude/GPT routing spreads, 5.5% fee drag, prompt-cache break-even math, and Zero Data Retention routing splits. `MCP + Skill`
 
 | Plugin | Catalog ID | Highlights |
 | :--- | :--- | :--- |

@@ -383,6 +383,7 @@
 - 🔵 **[BlenderAPI](https://blenderapi.com/mcp)**（[源码仓库](https://github.com/BlenderAPI/blenderapi-mcp)） — MIT 插件，提供远程 Streamable HTTP MCP 服务，用于 Blender Cycles 与 EEVEE Next 渲染，含 `SKILL.md` 与 `.mcp.json` 配置（需 API Key）。`Remote MCP`
 - 🔵 **[CarsXE](https://github.com/carsxe/carsxe-mcp-server)** — MIT 插件（含 `mcp_config.json` 与 16 项技能），通过 OAuth 2.1 + PKCE 连接 CarsXE 托管的车辆数据远程 MCP 服务：支持 VIN 与车牌解码、车型规格、市场估价、历史记录、安全召回、实拍图、OBD 故障码与 VIN OCR。`Remote MCP + 16 Skills`
 - 🟡 **[ChatAPI WeChat](https://github.com/chatapi-site/wechat-mcp/tree/main/plugins/chatapi-wechat)**（[源码仓库](https://github.com/chatapi-site/wechat-mcp)） — MIT 插件（含 `plugin.json`、`mcp_config.json` 与 `SKILL.md`），经 OAuth 2.1 + PKCE 连接非官方第三方闭源云端个人微信 MCP（需扫码托管账号，注意隐私与风控风险）：读未读与原图文件、确认后发送、群 @ 及 Webhook。`Remote MCP + Skill`
+- 🟢 **[Jarbird Cost Guard](https://jarbird.com/bill-diff/)**（[源码仓库](https://github.com/elevenyellow/openrouter-vs-jarbird-live)） — MIT 开源 stdio MCP、CLI 与 `SKILL.md`，对比 OpenRouter 账单与实时 Claude/GPT 路由价差、5.5% 充值费率、提示词缓存盈亏平衡及 ZDR 路由分流。`MCP + Skill`
 
 | 插件名称 | Catalog ID | 核心能力 |
 | :--- | :--- | :--- |
