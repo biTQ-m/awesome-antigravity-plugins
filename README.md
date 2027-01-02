@@ -467,6 +467,7 @@ Check the icon beside each entry before installing. Plugins can run shell comman
 
 - 🔵 **[AGY SSH](https://github.com/richuff/agy-ssh)** — SSH server manager with persistent shell sessions, sidebar panel UI, and MCP tools for executing and managing remote commands directly in Antigravity. `Aux Pane Sidecar + MCP + Skill`
 - 🔵 **[Antigravity SSH Ops (`ssh-ops`)](https://github.com/uigo624/antigravity-ssh-ops)** — SSH & SFTP sidebar workbench MCP App with multi-server sessions, multi-tab xterm.js PTY terminals, SFTP file browser & inline editor, drag-and-drop folder transfers, `~/.ssh/config` discovery, ProxyJump bastions, and RemoteForward tunnels. `Cross-Platform · MCP App + MCP + Skill`
+- 🔵 **[FileFeed](https://github.com/filefeed/filefeed-mcp)** — MIT plugin connecting FileFeed's hosted MCP server (OAuth; closed-source commercial service, one SFTP login is free) to create SFTP logins with a private folder for clients, read and share the files they send, and turn recurring files into JSON. `Remote MCP`
 - 🔵 **[Termalin](https://github.com/termalinapp/termalin-plugin)** — MIT-licensed plugin that connects the hosted Termalin OAuth MCP server (commercial service) with 10 skills to run commands, edit files over SFTP, query databases and read metrics and alerts on your own servers, reached through an outbound Connector with no SSH key in the agent. `MCP + Skills`
 
 ### Databases & analytics

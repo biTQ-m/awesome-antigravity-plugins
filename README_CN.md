@@ -467,6 +467,7 @@
 
 - 🔵 **[AGY SSH](https://github.com/richuff/agy-ssh)** — 面向 Antigravity 的 SSH 服务器管理插件，支持持久化 Shell 会话、侧边栏面板 UI 与 MCP 工具，用于远程命令执行与会话管理。`Aux Pane Sidecar + MCP + Skill`
 - 🔵 **[Antigravity SSH Ops (`ssh-ops`)](https://github.com/uigo624/antigravity-ssh-ops)** — 侧边栏 SSH 与 SFTP 工作台 MCP App，支持多服务器会话、多标签 xterm.js 终端、SFTP 文件浏览与在线编辑、拖拽上传下载，以及 `~/.ssh/config`、ProxyJump 跳板机与 RemoteForward 端口转发。`Cross-Platform · MCP App + MCP + Skill`
+- 🔵 **[FileFeed](https://github.com/filefeed/filefeed-mcp)** — MIT 插件，连接 FileFeed 托管的 MCP 服务（OAuth 登录；闭源商业服务，含 1 个免费 SFTP 登录）：为客户创建带独立文件夹的 SFTP 登录，读取和分享客户发来的文件，并将定期收到的文件转换为 JSON。`Remote MCP`
 - 🔵 **[Termalin](https://github.com/termalinapp/termalin-plugin)** — MIT 许可的插件，通过 OAuth 接入托管的 Termalin MCP 服务（商业服务），附带 10 个技能：在自己的服务器上执行命令、通过 SFTP 编辑文件、查询数据库、查看指标与告警；经由出站 Connector 连接，智能体无需 SSH 密钥。`MCP + Skills`
 
 ### 数据库与分析
