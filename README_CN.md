@@ -677,6 +677,7 @@
 - 🔵 **[Clyde Ad Toolkit](https://github.com/sands321/clyde-ad-toolkit)** — MIT 开源 Antigravity 插件与 3 项技能，对接托管 Apify MCP 服务，实现公开视频广告分镜拼图拆解与落地页 CTA 可见性、像素埋点及运行时报错巡检（Apify 按事件计费）。`MCP + Skills`
 - 🔵 **[Synter（`synter`）](https://github.com/Synter-Media-AI/antigravity-plugin)** — MIT 插件，含 170 项付费媒体技能与 OAuth 2.1 远程 MCP（`https://mcp.synterai.com`），覆盖 30+ 广告平台、GA4、PostHog、Mixpanel 与 CRM，投放变更默认暂停并需审批。`远程 MCP + Skills + Rules`
 - 🔵 **[Synter Marketing Analytics（`synter-analytics`）](https://github.com/Synter-Media-AI/synter-analytics-antigravity-plugin)** — 严格只读 MIT 插件（`tools:read`），含 14 项技能与远程 MCP（`https://mcp.synterai.com/mcp/directory`），支持跨渠道 ROAS、像素与 CAPI 审计、浪费花费排查与 AI 可见度分析。`远程 MCP + Skills + Rules`
+- 🔵 **[LinkBunny Exchange (`linkbunny`)](https://github.com/hboon/linkbunny-exchange-antigravity)** — MIT 插件，含 Skill 与本地 `stdio` MCP 服务（npm），调用 LinkBunny 托管 API 登记自有网站，并逐个处理与上下文相关的 nofollow 外链请求。需注册账号；首次交换免费，之后付费。`Local MCP + Skill`
 
 | 插件名称 | Catalog ID | 核心能力 |
 | :--- | :--- | :--- |
