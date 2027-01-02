@@ -677,6 +677,7 @@ Check the icon beside each entry before installing. Plugins can run shell comman
 - 🔵 **[Clyde Ad Toolkit](https://github.com/sands321/clyde-ad-toolkit)** — MIT Antigravity plugin and 3 skills connecting hosted Apify MCP servers to turn public video ads into storyboard contact sheets and audit landing pages for CTA visibility, tracking pixels, and runtime errors (pay-per-event on Apify). `MCP + Skills`
 - 🔵 **[Synter (`synter`)](https://github.com/Synter-Media-AI/antigravity-plugin)** — MIT plugin with 170 paid-media skills and OAuth 2.1 Streamable HTTP MCP (`https://mcp.synterai.com`) across 30+ ad platforms, GA4, Search Console, PostHog, Mixpanel, and CRMs with paused-by-default approval gates. `Remote MCP + Skills + Rules`
 - 🔵 **[Synter Marketing Analytics (`synter-analytics`)](https://github.com/Synter-Media-AI/synter-analytics-antigravity-plugin)** — Strictly read-only MIT plugin (`tools:read`) with 14 skills and OAuth 2.1 MCP (`https://mcp.synterai.com/mcp/directory`) for cross-channel ROAS, pixel/CAPI audits, wasted spend, GA4, CRMs, and AI visibility. `Remote MCP + Skills + Rules`
+- 🔵 **[LinkBunny Exchange (`linkbunny`)](https://github.com/hboon/linkbunny-exchange-antigravity)** — MIT plugin with a Skill and a local `stdio` MCP server (npm) that calls LinkBunny's hosted API to register your sites and handle one contextual nofollow link request at a time. Account required; first exchange free, then paid. `Local MCP + Skill`
 
 | Plugin | Catalog ID | Highlights |
 | :--- | :--- | :--- |
